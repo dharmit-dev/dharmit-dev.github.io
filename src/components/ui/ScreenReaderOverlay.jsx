@@ -26,11 +26,11 @@ const ScreenReaderOverlay = () => {
 
             {/* Main accessible navigation */}
             <nav id="sr-main-nav" className="sr-only" aria-label="Portfolio rooms">
-                <h1>Mariya Ansari — Developer, Creator & Digital Builder</h1>
+                <h1>Dharmit Monani — Developer, Creator & Digital Builder</h1>
                 <h2>Portfolio Navigation</h2>
 
                 {!hasEntered && (
-                    <p>Welcome to Mariya Ansari's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
+                    <p>Welcome to Dharmit Monani's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
                 )}
 
                 {hasEntered && !isInRoom && (
@@ -77,11 +77,11 @@ const ScreenReaderOverlay = () => {
                         {currentRoom === 'about' && (
                             <div aria-label="About room content">
                                 <h3>About Me</h3>
-                                <p>This room contains my personal story, capabilities, journey milestones, and technology skills displayed as interactive balloons.</p>
+                                <p>This room contains my story as a Computer Engineering student building modern, scalable, and user-friendly MERN applications while exploring AI and Machine Learning.</p>
                                 
                                 {awards && (
                                     <section>
-                                        <h4>My Capabilities</h4>
+                                        <h4>Skills, Projects, Experience, and Education</h4>
                                         <ul>
                                             {awards.sotd && awards.sotd.items && awards.sotd.items.map((a, i) => (
                                                 <li key={i}>{a.label} - {a.date}</li>

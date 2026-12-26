@@ -1,26 +1,32 @@
 export const journeyData = [
   {
-    phase: "LEARNING",
-    title: "Foundations & Code",
-    period: "Early Phase",
-    description: "Deep-dived into frontend web development, studying core technologies like semantic HTML5, modern CSS3 layout methods, responsive design principles, and native JavaScript. Established a strong technical foundation."
+    phase: "EDUCATION",
+    title: "B.Tech (6th Sem) – DEPSTAR, CHARUSAT",
+    period: "Current",
+    description: "Monani Dharmit Rajeshbhai pursuing B.Tech in Computer Engineering (6th semester) at DEPSTAR, CHARUSAT with a full-stack software engineering focus. Strengthened foundations in Java DSA, databases, web/mobile apps, and AI systems."
   },
   {
-    phase: "BUILDING",
-    title: "WordPress & Interactive Frontends",
-    period: "Development Phase",
-    description: "Began building custom WordPress themes, custom interactive frontends, and dynamic web interfaces. Focused on turning complex visual designs into clean, usable codebases and implementing custom UI details."
+    phase: "EXPERIENCE",
+    title: "Mobile App Developer Intern – DZ Infotech",
+    period: "July 2026",
+    description: "Contributing to Contrack, a construction management platform, delivering mobile and full-stack workflows across React/Expo-style interfaces, APIs, authentication, and deployment pipelines."
   },
   {
-    phase: "LAUNCHING",
-    title: "SEO-Optimized Digital Products",
-    period: "Release Phase",
-    description: "Started launching public-facing projects, tools, and content platforms. Focused heavily on technical SEO, site speed, clean schema metadata, and analytics. Integrated ad platforms and verified community portals."
+    phase: "EXPERIENCE",
+    title: "Web Development & Design Intern – Oasis Infobyte (OIB-SIP)",
+    period: "Internship",
+    description: "Completed hands-on web development and design tasks focusing on responsive layouts, clean UI/UX, and frontend engineering fundamentals."
   },
   {
-    phase: "SCALING",
-    title: "Audience Building & Online Platforms",
-    period: "Present Phase",
-    description: "Focusing on scaling digital assets, optimizing user acquisition flows, custom frontend routing systems, and developing content channels like Mariyanology to build audiences and digital business systems."
+    phase: "EXPERIENCE",
+    title: "MERN Stack Developer Intern – Alfido Tech",
+    period: "Project-Based",
+    description: "Built project-based MERN stack applications using React, Node.js, Express, and MongoDB with REST APIs and responsive user interfaces."
+  },
+  {
+    phase: "FOUNDATION",
+    title: "Diploma in Computer Engineering – GTU",
+    period: "Previous",
+    description: "Completed Diploma from Gujarat Technological University (GTU), building practical grounding in programming, computer networks, and software development."
   }
 ];

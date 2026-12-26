@@ -14,7 +14,7 @@ import CorridorDecorations from './CorridorDecorations';
  * CorridorSegment Component
  * 
  * A single repeatable chunk of the infinite corridor.
- * Each segment contains: walls, avatar, ITOM text, doors, decorations.
+ * Each segment contains: walls, avatar, Dharmit text, doors, decorations.
  * 
  * Segment length: 80 units
  * Positioned based on segmentIndex * segmentLength
@@ -116,7 +116,7 @@ const CorridorSegment = ({
                 zClip={zClip}
             />
 
-            {/* === MARIYANOLOGY BRAND SIGN ON SIDE WALL === */}
+            {/* === DHARMIT.DEV BRAND SIGN ON SIDE WALL === */}
             <Text
                 position={[-3.46, 0.4, zOffset - 8]}
                 rotation={[0, Math.PI / 2, 0]}
@@ -126,12 +126,12 @@ const CorridorSegment = ({
                 anchorY="middle"
                 font="/fonts/CabinSketch-Bold.ttf"
             >
-                MARIYANOLOGY
+                DHARMIT.DEV
             </Text>
 
             {/* === WELCOME AREA (Start of segment) - MOVED CLOSER === */}
             <group position={[0, 0, zOffset - 2]}>
-                {/* ITOM Text - centered (ITOM letters adjusted internally) */}
+                {/* Dharmit Text - centered (Dharmit letters adjusted internally) */}
                 <HeroText position={[0, -0.1, -0.5]} />
 
                 {/* Avatar - center */}

@@ -42,7 +42,7 @@ const DOOR_ALIGN_X = 1.2;
 // Door texture mapping - maps label to texture file
 const DOOR_TEXTURES = {
     'THE GALLERY': '/textures/corridor/doors/drzwiprojekty.webp',
-    'THE STUDIO': '/textures/corridor/doors/drzwisocial.webp',
+    'THE STUDIO': '/textures/corridor/doors/drzwiprojekty.webp',
     'THE ABOUT': '/textures/corridor/doors/drzwiabout.webp',
     "LET'S CONNECT": '/textures/corridor/doors/drzwikontakt.webp',
 };
@@ -50,7 +50,7 @@ const DOOR_TEXTURES = {
 // Painted (colored) variants for brush-stroke reveal on hover
 const DOOR_PAINTED_TEXTURES = {
     'THE GALLERY': '/textures/corridor/doors/drzwiprojekty_painted.webp',
-    'THE STUDIO': '/textures/corridor/doors/drzwisocial_painted.webp',
+    'THE STUDIO': '/textures/corridor/doors/drzwiprojekty_painted.webp',
     'THE ABOUT': '/textures/corridor/doors/drzwiabout_painted.webp',
     "LET'S CONNECT": '/textures/corridor/doors/drzwikontakt_painted.webp',
 };
@@ -107,7 +107,9 @@ const DoorSection = ({
         isTeleporting,
         isFastTeleport,
         signalRoomReady,
-        teleportPhase // We need this to delay reset until curtain is closed
+        teleportPhase, // We need this to delay reset until curtain is closed
+        overlayContent,
+        closeOverlay
     } = useScene();
 
     const { unlockAchievement } = useAchievements();
@@ -626,6 +628,7 @@ const DoorSection = ({
     const exitRoom = useCallback(() => {
         if (!isInsideRoom || isAnimating) return;
 
+        closeOverlay();
         setIsAnimating(true);
 
         const saved = savedCameraState.current;
@@ -730,17 +733,20 @@ const DoorSection = ({
         });
     }, [isInsideRoom, isAnimating, camera, setCameraOverride, contextExitRoom]);
 
-    // ESC key listener for exiting room
+    // ESC key listener for exiting room (only when no overlay or Gallery card is open)
     useEffect(() => {
         const handleKeyDown = (e) => {
             if (e.key === 'Escape' && isInsideRoom && !isAnimating) {
+                if (overlayContent || (typeof window !== 'undefined' && window.__galleryCardOpen)) {
+                    return;
+                }
                 exitRoom();
             }
         };
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isInsideRoom, isAnimating, exitRoom]);
+    }, [isInsideRoom, isAnimating, exitRoom, overlayContent]);
 
     // Listen for exit request from UI back button
     useEffect(() => {
@@ -1182,7 +1188,7 @@ const DoorSection = ({
                         <mesh
                             ref={doorPaintedRef}
                             position={[doorMeshX, -0.2, -0.001]}
-                            scale={[(side === 'right' && label !== 'THE STUDIO') ? -1 : 1, 1, 1]}
+                            scale={[side === 'right' ? -1 : 1, 1, 1]}
                         >
                             <planeGeometry args={[doorWidth, doorHeight]} />
                             <meshBasicMaterial color="#fcf3c6"
@@ -1196,7 +1202,7 @@ const DoorSection = ({
                         {/* Sketch overlay (front) - brush-stroke discard reveals painted beneath */}
                         <mesh
                             position={[doorMeshX, -0.2, 0]}
-                            scale={[(side === 'right' && label !== 'THE STUDIO') ? -1 : 1, 1, 1]}
+                            scale={[side === 'right' ? -1 : 1, 1, 1]}
                         >
                             <planeGeometry args={[doorWidth, doorHeight]} />
                             <revealMaterial color="#fcf3c6"

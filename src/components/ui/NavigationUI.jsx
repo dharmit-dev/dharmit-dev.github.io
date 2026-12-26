@@ -21,7 +21,7 @@ const ROOMS = [
 const PIN_START_POSITION = { x: 50.5, y: 97 };
 
 const NavigationUI = () => {
-    const { currentRoom, isInRoom, requestExit, hasEntered, teleportTo, isTeleporting } = useScene();
+    const { currentRoom, isInRoom, requestExit, hasEntered, teleportTo, isTeleporting, overlayContent, closeOverlay } = useScene();
     const { isMuted, toggleMute, globalVolume, setGlobalVolume } = useAudio();
     const { showTutorial, unlockAchievement } = useAchievements();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,6 +33,24 @@ const NavigationUI = () => {
     const [isAchievementsOpen, setIsAchievementsOpen] = useState(false);
     const [bgmVol, setBgmVol] = useState(0.3);
     const [isUIHidden, setIsUIHidden] = useState(false);
+    const [galleryCardOpen, setGalleryCardOpen] = useState(false);
+    const [galleryCardAnimating, setGalleryCardAnimating] = useState(false);
+
+    useEffect(() => {
+        const handleGalleryCardState = (e) => {
+            setGalleryCardOpen(Boolean(e.detail?.open));
+            setGalleryCardAnimating(Boolean(e.detail?.animating));
+        };
+        window.addEventListener('gallery-card-state', handleGalleryCardState);
+        return () => window.removeEventListener('gallery-card-state', handleGalleryCardState);
+    }, []);
+
+    useEffect(() => {
+        if (currentRoom !== 'gallery') {
+            setGalleryCardOpen(false);
+            setGalleryCardAnimating(false);
+        }
+    }, [currentRoom]);
 
     // Refs for focus management
     const mapPanelRef = useRef();
@@ -210,6 +228,16 @@ const NavigationUI = () => {
     };
 
     const handleBackClick = () => {
+        // 1. If a GlobalOverlay (Studio monitor card, About award grid, etc.) is open, close it first
+        if (overlayContent) {
+            closeOverlay();
+            return;
+        }
+        // 2. If a project card is currently flipped open in The Gallery, close it back to the clothesline first
+        if (currentRoom === 'gallery' && typeof window !== 'undefined' && window.__galleryCardOpen) {
+            window.dispatchEvent(new CustomEvent('gallery-close-card'));
+            return;
+        }
         setIsExiting(true); // Immediately start exit animation
         // Request exit - DoorSection will handle the animation
         requestExit();
@@ -225,11 +253,54 @@ const NavigationUI = () => {
                 <button
                     className={`nav-btn back-btn ${isExiting ? 'exiting' : ''}`}
                     onClick={handleBackClick}
-                    aria-label="Back to corridor"
+                    aria-label={(overlayContent || galleryCardOpen) ? "Close details" : "Back to corridor"}
                 >
                     <svg viewBox="0 0 24 24" className="icon-back">
                         <path d="M19 12H5M12 19l-7-7 7-7" />
                     </svg>
+                </button>
+            )}
+
+            {/* Clear "BACK TO GALLERY" button rendered in DOM when a Gallery project card is flipped open */}
+            {hasEntered && currentRoom === 'gallery' && galleryCardOpen && (
+                <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent('gallery-close-card'))}
+                    disabled={galleryCardAnimating}
+                    aria-label="Back to gallery clothesline"
+                    style={{
+                        position: 'fixed',
+                        bottom: '28px',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        zIndex: 1200,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '10px 22px',
+                        backgroundColor: '#fcf3c6',
+                        color: '#311059',
+                        border: '3px solid #311059',
+                        borderRadius: '14px',
+                        boxShadow: '4px 4px 0 #311059',
+                        fontFamily: "'Cabin Sketch', 'Comic Sans MS', cursive",
+                        fontSize: '1.05rem',
+                        fontWeight: 700,
+                        letterSpacing: '1px',
+                        cursor: galleryCardAnimating ? 'wait' : 'pointer',
+                        transition: 'transform 0.12s ease, box-shadow 0.12s ease',
+                    }}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = 'translateX(-50%) translate(-2px, -2px)';
+                        e.currentTarget.style.boxShadow = '6px 6px 0 #311059';
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = 'translateX(-50%)';
+                        e.currentTarget.style.boxShadow = '4px 4px 0 #311059';
+                    }}
+                >
+                    <span>←</span>
+                    <span>BACK TO GALLERY</span>
                 </button>
             )}
 

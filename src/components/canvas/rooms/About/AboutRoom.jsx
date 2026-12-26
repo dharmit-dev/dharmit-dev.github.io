@@ -25,10 +25,10 @@ export const AUDIO_SETTINGS = {
 // Story sections - positions define where each milestone appears
 // Using CHUNK_LENGTH to create looping story (every ~40 units restarts)
 const STORY_MILESTONES = [
-    { id: 'intro', position: [0, 0, -15], type: 'intro', title: 'MARIYA', subtitle: '< developer • creator • video editor • social expert />' },
-    { id: 'focus', position: [0, 0, -55], type: 'awards', title: 'CREATION', subtitle: 'WordPress Development • Social Media Campaigns • Video Production' },
-    { id: 'journey', position: [0, 0, -95], type: 'journey', title: 'JOURNEY', subtitle: 'Building audience engagement, custom themes & web platforms' },
-    { id: 'skills', position: [0, 0, -135], type: 'skills', title: 'SKILLS', subtitle: 'React • CSS/HTML • Video Editing • Technical SEO • PHP' },
+    { id: 'intro', position: [0, 0, -15], type: 'intro', title: 'DHARMIT MONANI', subtitle: '< Full Stack | Mobile (Expo) | Python AI & Java DSA />' },
+    { id: 'focus', position: [0, 0, -55], type: 'awards', title: 'BUILDING', subtitle: 'RAG AI apps, cross-platform mobile trackers, and scalable full-stack systems' },
+    { id: 'journey', position: [0, 0, -95], type: 'journey', title: 'JOURNEY', subtitle: 'B.Tech 6th Sem, DEPSTAR CHARUSAT (prev. Diploma GTU) | DZ Infotech · Oasis Infobyte · Alfido Tech' },
+    { id: 'skills', position: [0, 0, -135], type: 'skills', title: 'SKILLS', subtitle: 'React | Next.js | Node.js | Java | Python AI | Expo | Linux | CTF' },
 ];
 
 const AboutRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {

@@ -298,7 +298,7 @@ const EntranceDoors = ({
             ease: 'power2.out'
         }, 0.1);
 
-        // Camera flies through - STOP CLOSER to avatar/ITOM
+        // Camera flies through - STOP CLOSER to avatar/Dharmit
         tl.to(camera.position, {
             z: 11,  // Closer stop point (was 11)
             y: 0.2, // Match hook's base Y position
@@ -624,38 +624,6 @@ const EntranceDoors = ({
                 />
             </mesh>
 
-            {/* === CAPABILITY SIGN BANNERS ABOVE GATE === */}
-            {[
-                { text: "AdSense Expert", x: -1.8 },
-                { text: "Web Developer", x: -0.6 },
-                { text: "Website Developer", x: 0.6 },
-                { text: "Blogging Expert", x: 1.8 }
-            ].map((banner, index) => (
-                <group key={index} position={[banner.x, frameCenterY + 1.65, 0.2]}>
-                    {/* Shadow / Border plane */}
-                    <mesh position={[0.015, -0.015, -0.002]}>
-                        <planeGeometry args={[1.13, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.8} />
-                    </mesh>
-                    {/* Card plane */}
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[1.1, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    {/* Text */}
-                    <Text
-                        position={[0, 0, 0.002]}
-                        fontSize={0.11}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        {banner.text}
-                    </Text>
-                </group>
-            ))}
-
             {/* === TEXTURED FRAME === */}
             <mesh position={[0, frameCenterY, 0.12]}>
                 <planeGeometry args={[frameWidth, frameHeight]} />
@@ -670,49 +638,6 @@ const EntranceDoors = ({
 
             {/* LEFT DOOR */}
             <group ref={leftDoorRef} position={[-doorWidth, doorCenterY, 0]}>
-                {/* Custom Stickers to cover old tech stack stickers - LEFT DOOR */}
-                <group position={[doorWidth / 2, 0.45, 0.091]}>
-                    <mesh position={[0.01, -0.01, -0.002]}>
-                        <planeGeometry args={[0.73, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[0.7, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    <Text
-                        position={[0, 0.02, 0.001]}
-                        fontSize={0.075}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        AdSense 🪙
-                    </Text>
-                </group>
-
-                <group position={[doorWidth / 2, -0.45, 0.091]}>
-                    <mesh position={[0.01, -0.01, -0.002]}>
-                        <planeGeometry args={[0.73, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[0.7, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    <Text
-                        position={[0, 0.02, 0.001]}
-                        fontSize={0.07}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        @mariyanology
-                    </Text>
-                </group>
-
                 {/* Solid 3D Door Body with edge texture */}
                 <mesh
                     position={[doorWidth / 2, 0, 0.06]}
@@ -794,49 +719,6 @@ const EntranceDoors = ({
 
             {/* RIGHT DOOR */}
             <group ref={rightDoorRef} position={[doorWidth, doorCenterY, 0]}>
-                {/* Custom Stickers to cover old tech stack stickers - RIGHT DOOR */}
-                <group position={[-doorWidth / 2, 0.45, 0.091]}>
-                    <mesh position={[0.01, -0.01, -0.002]}>
-                        <planeGeometry args={[0.73, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[0.7, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    <Text
-                        position={[0, 0.02, 0.001]}
-                        fontSize={0.075}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        Blogging ✍️
-                    </Text>
-                </group>
-
-                <group position={[-doorWidth / 2, -0.45, 0.091]}>
-                    <mesh position={[0.01, -0.01, -0.002]}>
-                        <planeGeometry args={[0.73, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[0.7, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    <Text
-                        position={[0, 0.02, 0.001]}
-                        fontSize={0.07}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        Web Dev 💻
-                    </Text>
-                </group>
-
                 {/* Solid 3D Door Body with edge texture */}
                 <mesh
                     position={[-doorWidth / 2, 0, 0.06]}

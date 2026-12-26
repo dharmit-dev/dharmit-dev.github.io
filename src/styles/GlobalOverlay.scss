@@ -30,7 +30,8 @@
 
 .studio-paper-card {
     position: relative;
-    background: #ffffff;
+    background: #fffaf0;
+    color: #1a1a1a;
 
     // Paper texture background
     &::before {
@@ -76,26 +77,30 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    background: transparent;
-    border: none;
+    background: rgba(255, 250, 240, 0.72);
+    border: 2px solid #1a1a1a;
     cursor: pointer;
     transition: transform 0.2s ease, opacity 0.2s ease;
-    opacity: 0.7;
+    opacity: 1;
     flex-shrink: 0;
     margin-left: 1rem;
 
     svg {
-        width: 20px;
-        height: 20px;
+        width: 19px;
+        height: 19px;
         fill: none;
         stroke: #1a1a1a;
-        stroke-width: 2.5;
+        stroke-width: 3;
         stroke-linecap: round;
     }
 
     &:hover {
-        opacity: 1;
-        transform: scale(1.1);
+        background: #1a1a1a;
+        transform: scale(1.08);
+    }
+
+    &:hover svg {
+        stroke: #fffaf0;
     }
 
     &:active {
@@ -145,9 +150,9 @@
     display: block;
     width: 100%;
     padding: 0.8rem;
-    background: transparent;
+    background: #1a1a1a;
     border: 2px solid #1a1a1a;
-    color: #1a1a1a;
+    color: #fffaf0;
     text-align: center;
     text-decoration: none;
     font-weight: 700;
@@ -163,8 +168,8 @@
     border-radius: 2px 255px 3px 255px / 255px 5px 225px 3px;
 
     &:hover {
-        background: #1a1a1a;
-        color: #fff;
+        background: #2b2142;
+        color: #fffaf0;
         transform: translateY(-2px);
         box-shadow: 4px 4px 0 rgba(26, 26, 26, 0.2);
     }
@@ -266,4 +271,33 @@
             border-color: rgba(26, 26, 26, 0.65);
         }
     }
+}
+
+
+.studio-paper-card,
+.studio-paper-card * {
+    text-rendering: geometricPrecision;
+}
+
+.studio-paper-card h2,
+.studio-paper-card h3,
+.studio-paper-card h4 {
+    color: #1a1a1a !important;
+    opacity: 1 !important;
+}
+
+.studio-paper-card span,
+.studio-paper-card strong,
+.studio-paper-card p {
+    opacity: 1 !important;
+}
+
+.studio-paper-card p {
+    color: #1f1f1f !important;
+    font-weight: 700;
+}
+
+.studio-paper-card span,
+.studio-paper-card strong {
+    color: #2a2a2a !important;
 }

@@ -46,21 +46,10 @@ const isLowEnd = isMobileDevice || isWeakCPU || isLowRAM || isSmallScreen;
 
 const supportsHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
 
-// Trigger Three.js preloads at module level (as standard for Drei)
-if (isLowEnd) {
-  const CORE_TEXTURES = [...ENTRANCE_TEXTURES, ...CORRIDOR_TEXTURES, ...UI_TEXTURES, ...IMAGE_ASSETS];
-  const filteredCore = filterTexturesByDevice(CORE_TEXTURES, supportsHover);
-  const filteredAbout = filterTexturesByDevice(ABOUT_TEXTURES, supportsHover);
-
-  filteredCore.forEach(path => useTexture.preload(path));
-  filteredAbout.forEach(path => useLoader.preload(TextureLoader, path));
-} else {
-  const filteredAll = filterTexturesByDevice(PRELOAD_ALL, supportsHover);
-  const filteredLoader = filterTexturesByDevice(PRELOAD_LOADER, supportsHover);
-  
-  filteredAll.forEach(path => useTexture.preload(path));
-  filteredLoader.forEach(path => useLoader.preload(TextureLoader, path));
-}
+// Trigger only essential Entrance preloads at module level so the preloader opens fast.
+// Other rooms (Corridor, Gallery, Contact, About, Studio) are lazy-preloaded in the background after entering.
+const filteredEntrance = filterTexturesByDevice(ENTRANCE_TEXTURES, supportsHover);
+filteredEntrance.forEach(path => useTexture.preload(path));
 
 // Helper component to handle global audio enable on interaction
 const GlobalAudioEnabler = () => {
@@ -102,6 +91,33 @@ function AppContent() {
   useEffect(() => {
     initAudio();
   }, []);
+
+  // Lazy-preload non-essential room textures in the background after the entrance opens
+  useEffect(() => {
+    if (!isLoaded) return;
+    const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 300));
+    const cancel = window.cancelIdleCallback || clearTimeout;
+
+    const handle = schedule(() => {
+      try {
+        const bgThree = isLowEnd
+          ? [...CORRIDOR_TEXTURES, ...UI_TEXTURES]
+          : PRELOAD_ALL.filter(p => !ENTRANCE_TEXTURES.includes(p));
+        filterTexturesByDevice(bgThree, supportsHover).forEach(path => {
+          try { useTexture.preload(path); } catch { /* ignore individual preload errors */ }
+        });
+
+        const bgLoader = isLowEnd ? ABOUT_TEXTURES : PRELOAD_LOADER;
+        filterTexturesByDevice(bgLoader, supportsHover).forEach(path => {
+          try { useLoader.preload(TextureLoader, path); } catch { /* ignore individual preload errors */ }
+        });
+      } catch {
+        // Non-blocking background preload
+      }
+    });
+
+    return () => cancel(handle);
+  }, [isLoaded]);
 
   const handleSceneReady = useCallback(() => {
     requestAnimationFrame(() => {

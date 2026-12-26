@@ -1,4 +1,4 @@
-import { useRef, useState, useMemo, useEffect, forwardRef, useImperativeHandle, memo } from 'react';
+import { useRef, useState, useMemo, useEffect, forwardRef, useImperativeHandle, memo, useCallback } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Text, useTexture, Float, PositionalAudio } from '@react-three/drei';
 import * as THREE from 'three';
@@ -13,6 +13,7 @@ import GalleryClouds from './GalleryClouds';
 import { useAudio } from '../../../../context/AudioManager';
 import { usePaintMaterial } from './usePaintMaterial';
 import { useGalleryProjects } from '../../../../hooks/useSanityData';
+import { projects as PORTFOLIO_PROJECTS } from '../../../../data/projects';
 
 // Reusable Vector3 to avoid allocations in useFrame
 const _tempScale = new THREE.Vector3();
@@ -33,110 +34,270 @@ export const GALLERY_INTERACTION_AUDIO_SETTINGS = {
     rolloff: 2        // How fast the sound fades away (exponential)
 };
 
-// Define the unique projects and their textures
-const FALLBACK_PROJECTS = [
-    {
-        id: 'quranguide',
-        title: 'QURANGUIDE.IN',
-        front: '/textures/gallery/timberkittyprzod.webp',
-        painted: '/textures/gallery/timberkittyprzod_painted.webp',
-        url: 'https://quranguide.in',
-        description: 'An accessible digital Quranic study tool and reading reference platform, designed for clean typography and high readability.',
-        techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'india60s',
-        title: 'INDIA60S.COM',
-        front: '/textures/gallery/monetuneprzod.webp',
-        painted: '/textures/gallery/monetuneprzod_painted.webp',
-        url: 'https://india60s.com/',
-        description: 'A digital archive and history portal documenting cultural stories, archives, and regional chronicles of India.',
-        techStack: ['/textures/gallery/wordpresslogo.webp', '/textures/gallery/phplogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'toolzpedia',
-        title: 'TOOLZPEDIA.IN',
-        front: '/textures/gallery/bioprzod.webp',
-        painted: '/textures/gallery/bioprzod_painted.webp',
-        url: 'https://toolzpedia.in/',
-        description: 'An organic traffic and web utility toolbox providing developer utilities, text analyzers, and digital productivity scripts.',
-        techStack: ['/textures/gallery/jslogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'dealnology',
-        title: 'DEALNOLOGY.COM',
-        front: '/textures/gallery/youngmultiprzod.webp',
-        painted: '/textures/gallery/youngmultiprzod_painted.webp',
-        url: 'https://dealnology.com',
-        description: 'A digital marketplace and deal-aggregator system mapping active shopping coupons, software discounts, and tech deals.',
-        techStack: ['/textures/gallery/wordpresslogo.webp', '/textures/gallery/phplogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'aitoolslimited',
-        title: 'AITOOLSLIMITED.COM',
-        front: '/textures/gallery/monetuneprzod.webp',
-        painted: '/textures/gallery/monetuneprzod_painted.webp',
-        url: 'http://aitoolslimited.com/',
-        description: 'A curated directory listing high-utility AI tools, SaaS systems, and machine learning models for creator workflows.',
-        techStack: ['/textures/gallery/jslogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'publicportal',
-        title: 'PUBLICPORTAL.IN',
-        front: '/textures/gallery/youngmultiprzod.webp',
-        painted: '/textures/gallery/youngmultiprzod_painted.webp',
-        url: 'https://publicportal.in',
-        description: 'A comprehensive public information portal delivering regional services, community news, and utility tools.',
-        techStack: ['/textures/gallery/wordpresslogo.webp', '/textures/gallery/phplogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'joblis',
-        title: 'JOBLIS.IN',
-        front: '/textures/gallery/bioprzod.webp',
-        painted: '/textures/gallery/bioprzod_painted.webp',
-        url: 'https://joblis.in',
-        description: 'A highly responsive job board portal listing active career openings, resume utilities, and hiring campaigns.',
-        techStack: ['/textures/gallery/jslogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'job2',
-        title: 'JOB2.IN',
-        front: '/textures/gallery/timberkittyprzod.webp',
-        painted: '/textures/gallery/timberkittyprzod_painted.webp',
-        url: 'https://job2.in',
-        description: 'A rapid employment search engine and digital placement platform mapping job alerts and vacancy updates.',
-        techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'indiancsc',
-        title: 'INDIANCSC.COM',
-        front: '/textures/gallery/monetuneprzod.webp',
-        painted: '/textures/gallery/monetuneprzod_painted.webp',
-        url: 'https://indiancsc.com',
-        description: 'A citizen-centric e-governance guide providing digital updates on public services and registration schemes.',
-        techStack: ['/textures/gallery/wordpresslogo.webp', '/textures/gallery/phplogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'mariyahost',
-        title: 'MARIYAHOST.COM',
-        front: '/textures/gallery/bioprzod.webp',
-        painted: '/textures/gallery/bioprzod_painted.webp',
-        url: 'https://mariyahost.com',
-        description: 'A high-performance cloud hosting and domain provision platform optimized for WordPress and creator portfolios.',
-        techStack: ['/textures/gallery/wordpresslogo.webp', '/textures/gallery/phplogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
-    },
-    {
-        id: 'mariyanology',
-        title: 'MARIYANOLOGY.COM',
-        front: '/textures/gallery/youngmultiprzod.webp',
-        painted: '/textures/gallery/youngmultiprzod_painted.webp',
-        url: 'https://mariyanology.com',
-        description: 'Personal hub and digital creator blog sharing WordPress REST APIs, blogging tactics, and AdSense optimization case studies.',
-        techStack: ['/textures/gallery/wordpresslogo.webp', '/textures/gallery/phplogo.webp', '/textures/gallery/reactlogo.webp', '/textures/gallery/csslogo.webp']
-    },
-];
+// Helper to build hand-drawn sketch/painted gallery card CanvasTextures synchronously from src/data/projects.js
+// Using THREE.CanvasTexture avoids ImageLoader/data-URI Suspense hangs or SVG decode errors in WebGL.
+const wrapText = (text, maxChars = 24, maxLines = 3) => {
+    const words = String(text ?? '').split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        const candidate = current ? `${current} ${word}` : word;
+        if (candidate.length <= maxChars) {
+            current = candidate;
+        } else {
+            if (current) lines.push(current);
+            current = word;
+            if (lines.length === maxLines - 1) {
+                if (i < words.length - 1) {
+                    current = `${current} ...`;
+                }
+                break;
+            }
+        }
+    }
+    if (current && lines.length < maxLines) lines.push(current);
+    return lines;
+};
 
-const PROJECT_COUNT = 11; // 11 unique projects in sequence
+const drawRoundedRect = (ctx, x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+};
+
+const CARD_ACCENTS = ['#6d5dfc', '#14b8a6', '#f59e0b', '#0ea5e9', '#ec4899', '#22c55e', '#8b5cf6'];
+
+const createGalleryCardCanvasTexture = (project, index, painted = false) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 600;
+    canvas.height = 840;
+    const ctx = canvas.getContext('2d');
+
+    const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
+    const bg = painted ? '#fbf5d7' : '#fcf3c6';
+    const ink = painted ? '#1b1530' : '#311059';
+    const muted = painted ? '#4f4766' : '#5e4f83';
+
+    // Background
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 600, 840);
+
+    // Outer card frame
+    drawRoundedRect(ctx, 18, 18, 564, 804, 22);
+    ctx.fillStyle = painted ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.16)';
+    ctx.fill();
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+
+    // Inner dashed frame
+    ctx.save();
+    drawRoundedRect(ctx, 34, 34, 532, 772, 16);
+    ctx.setLineDash([14, 10]);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = painted ? accent : ink;
+    ctx.globalAlpha = 0.8;
+    ctx.stroke();
+    ctx.restore();
+
+    // Category bar + label
+    drawRoundedRect(ctx, 56, 68, 12, 44, 6);
+    ctx.fillStyle = painted ? accent : ink;
+    ctx.fill();
+
+    ctx.fillStyle = muted;
+    ctx.font = '700 22px "Cabin Sketch", "Comic Sans MS", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText(String(project.category || 'PROJECT').toUpperCase().slice(0, 26), 80, 91);
+
+    // Number badge
+    ctx.beginPath();
+    ctx.arc(516, 90, 24, 0, Math.PI * 2);
+    if (painted) {
+        ctx.fillStyle = accent;
+        ctx.fill();
+    }
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+    ctx.fillStyle = painted ? '#ffffff' : ink;
+    ctx.font = '700 22px "Cabin Sketch", "Comic Sans MS", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(index + 1), 516, 91);
+
+    // Top divider
+    ctx.beginPath();
+    ctx.moveTo(54, 134);
+    ctx.bezierCurveTo(190, 124, 380, 142, 544, 130);
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = ink;
+    ctx.globalAlpha = 0.7;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Title
+    const titleLines = wrapText(String(project.title || '').toUpperCase(), 14, 2);
+    ctx.fillStyle = ink;
+    ctx.font = '700 46px "Cabin Sketch", "Comic Sans MS", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    titleLines.forEach((line, i) => {
+        ctx.fillText(line, 56, 200 + i * 58);
+    });
+
+    // Short description
+    const descLines = wrapText(project.shortDescription, 28, 4);
+    const descStartY = 200 + titleLines.length * 58 + 38;
+    ctx.fillStyle = muted;
+    ctx.font = '700 26px "Cabin Sketch", "Comic Sans MS", sans-serif';
+    descLines.forEach((line, i) => {
+        ctx.fillText(line, 56, descStartY + i * 40);
+    });
+
+    // Bottom divider
+    ctx.beginPath();
+    ctx.moveTo(56, 592);
+    ctx.bezierCurveTo(180, 572, 390, 608, 544, 584);
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = painted ? accent : ink;
+    ctx.globalAlpha = 0.75;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Tech tags
+    const tags = (project.tags || []).slice(0, 4);
+    tags.forEach((tag, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const x = 56 + col * 245;
+        const y = 635 + row * 68;
+        drawRoundedRect(ctx, x, y, 225, 50, 14);
+        ctx.fillStyle = painted ? accent : 'rgba(255,255,255,0.45)';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+        ctx.fillStyle = painted ? '#ffffff' : ink;
+        ctx.font = '700 21px "Cabin Sketch", "Comic Sans MS", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(tag).slice(0, 16), x + 112.5, y + 26);
+    });
+
+    // Footer hint
+    ctx.fillStyle = muted;
+    ctx.font = '700 21px "Cabin Sketch", "Comic Sans MS", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Click card to flip & view details', 300, 792);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.needsUpdate = true;
+    return texture;
+};
+
+// Create a crisp, hand-drawn CanvasTexture badge for each tech tag (fills all 4 card-back slots cleanly)
+const TECH_BADGE_COLORS = ['#6d5dfc', '#0ea5e9', '#14b8a6', '#f59e0b', '#ec4899', '#22c55e', '#8b5cf6'];
+const SHORT_TAG_MAP = {
+    'gemini api': 'GEMINI',
+    'scikit-learn': 'SKLEARN',
+    'react native': 'RN',
+    'location tracking': 'GPS',
+    'live maps': 'MAPS',
+    'hardware control': 'IR',
+    'tailwind css': 'TAILWIND',
+    'mobile ui': 'MOBILE',
+    'ir blaster': 'IR BLASTER',
+    'hardware control': 'HARDWARE',
+    'socket.io': 'SOCKET',
+    'mongodb': 'MONGO',
+    'express': 'EXPRESS',
+    'node.js': 'NODE',
+    'fastapi': 'FASTAPI',
+    'streamlit': 'STREAM',
+    'chromadb': 'CHROMA',
+};
+
+const createTechBadgeCanvasTexture = (tag, index = 0) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+
+    const raw = String(tag || 'DEV').trim();
+    const key = raw.toLowerCase();
+    const label = SHORT_TAG_MAP[key] || (raw.length > 9 ? raw.slice(0, 8).toUpperCase() : raw.toUpperCase());
+    const accent = TECH_BADGE_COLORS[index % TECH_BADGE_COLORS.length];
+
+    // Background clear
+    ctx.clearRect(0, 0, 256, 256);
+
+    // Subtle offset shadow
+    drawRoundedRect(ctx, 20, 24, 220, 214, 34);
+    ctx.fillStyle = 'rgba(49, 16, 89, 0.16)';
+    ctx.fill();
+
+    // Main paper badge
+    drawRoundedRect(ctx, 14, 16, 220, 214, 34);
+    ctx.fillStyle = '#fcf3c6';
+    ctx.fill();
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#311059';
+    ctx.stroke();
+
+    // Top accent bar
+    drawRoundedRect(ctx, 42, 40, 164, 24, 12);
+    ctx.fillStyle = accent;
+    ctx.fill();
+
+    // Tag text (auto-fit font size)
+    const fontSize = label.length <= 3 ? 64 : label.length <= 5 ? 48 : label.length <= 7 ? 38 : 32;
+    ctx.fillStyle = '#1b1530';
+    ctx.font = `700 ${fontSize}px "Cabin Sketch", "Comic Sans MS", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, 124, 140);
+
+    // Tiny underline doodle
+    ctx.beginPath();
+    ctx.moveTo(58, 188);
+    ctx.quadraticCurveTo(124, 198, 190, 186);
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = accent;
+    ctx.stroke();
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.needsUpdate = true;
+    return texture;
+};
+
+// Dynamically build gallery project metadata from src/data/projects.js
+const FALLBACK_PROJECTS = PORTFOLIO_PROJECTS.map((project, index) => ({
+    ...project,
+    id: project.id,
+    title: project.title.toUpperCase(),
+    index,
+    url: project.github || 'https://github.com/dharmit-dev',
+    description: project.shortDescription,
+    techTags: (project.tags || []).slice(0, 4),
+}));
+
+const PROJECT_COUNT = FALLBACK_PROJECTS.length;
 const GAP = 2.5;
 
 // Zmień te wartości aby dopasować proporcje ptaka (legacy ratio 1.41)
@@ -238,6 +399,53 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         }
     };
 
+    const closeActiveCard = useCallback(async () => {
+        if (selectedCard === null || globalIsAnimating) return;
+        const ref = cardRefs.current[selectedCard];
+        if (!ref) return;
+        setGlobalIsAnimating(true);
+        await ref.closeCard();
+        setSelectedCard(null);
+        setGlobalIsAnimating(false);
+    }, [selectedCard, globalIsAnimating]);
+
+    // Track open-card state for NavigationUI DOM Back button and Escape key handling
+    useEffect(() => {
+        if (isWarmup) return;
+        const isOpen = selectedCard !== null && !isExiting;
+        window.__galleryCardOpen = isOpen;
+        window.dispatchEvent(new CustomEvent('gallery-card-state', {
+            detail: { open: isOpen, animating: globalIsAnimating }
+        }));
+        return () => {
+            window.__galleryCardOpen = false;
+            window.dispatchEvent(new CustomEvent('gallery-card-state', {
+                detail: { open: false, animating: false }
+            }));
+        };
+    }, [selectedCard, isWarmup, isExiting, globalIsAnimating]);
+
+    useEffect(() => {
+        if (isWarmup || selectedCard === null) return;
+
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                e.stopPropagation();
+                closeActiveCard();
+            }
+        };
+        const handleCloseEvent = () => {
+            closeActiveCard();
+        };
+
+        window.addEventListener('keydown', handleKeyDown, true);
+        window.addEventListener('gallery-close-card', handleCloseEvent);
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown, true);
+            window.removeEventListener('gallery-close-card', handleCloseEvent);
+        };
+    }, [selectedCard, isWarmup, closeActiveCard]);
+
     // Track if we've signaled ready
     const hasSignaledReady = useRef(false);
     const frameCount = useRef(0);
@@ -282,34 +490,28 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         return () => mq.removeEventListener('change', handleHoverChange);
     }, []);
 
-    // Load all project front textures in a flat array
-    const textureUrls = activeProjects.map(p => p.front);
-    const projectTextures = useTexture(textureUrls);
+    // Generate synchronous CanvasTextures for dynamic project cards & all 4 tech stack badges
+    const generatedCardTextures = useMemo(() => {
+        return activeProjects.map((p, i) => ({
+            front: createGalleryCardCanvasTexture(p, i, false),
+            painted: canHover ? createGalleryCardCanvasTexture(p, i, true) : null,
+            techBadges: (p.techTags || p.tags || []).slice(0, 4).map((tag, tIdx) => createTechBadgeCanvasTexture(tag, i + tIdx)),
+        }));
+    }, [activeProjects, canHover]);
 
-    // Load painted textures only on desktop, fallback to front if mobile/touch
-    const paintedUrls = activeProjects.map(p => (canHover && p.painted) ? p.painted : p.front);
-    const paintedTextures = useTexture(paintedUrls);
+    useEffect(() => {
+        return () => {
+            generatedCardTextures.forEach(({ front, painted, techBadges }) => {
+                front?.dispose();
+                painted?.dispose();
+                techBadges?.forEach(tex => tex?.dispose());
+            });
+        };
+    }, [generatedCardTextures]);
 
     // Load the universal back texture and the button texture conditionally
     const backTextureRaw = useTexture(canHover ? '/textures/gallery/tylkartki_painted.webp' : '/textures/gallery/tylkartki.webp');
     const overlayTextureRaw = useTexture(canHover ? '/textures/gallery/przyciskdotylukartki_painted.webp' : '/textures/gallery/przyciskdotylukartki.webp');
-
-    // Preload tech stack logos to prevent stuttering on first flip
-    // We use the same conditional logic: painted on desktop, regular on touch
-    const allLogos = useMemo(() => {
-        const names = [
-            'csslogo', 'elementorlogo', 'firebaselogo', 'htmllogo',
-            'jslogo', 'netlifylogo', 'phplogo', 'reactlogo',
-            'tailwindlogo', 'wordpresslogo'
-        ];
-        return names.map(name => {
-            if (!canHover) return `/textures/gallery/${name}.webp`;
-            if (name === 'csslogo') return `/textures/gallery/css3logo_painted.webp`;
-            return `/textures/gallery/${name}_painted.webp`;
-        });
-    }, [canHover]);
-    
-    useTexture(allLogos);
 
     // Construct the full list of projects (repeated) with textures attached
     const projects = useMemo(() => {
@@ -317,18 +519,10 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             const projectIndex = i % activeProjects.length;
             const projectData = activeProjects[projectIndex];
 
-            // Extract front texture
-            const frontTex = projectTextures[projectIndex];
-            const paintedTex = paintedTextures[projectIndex];
+            const cardTex = generatedCardTextures[projectIndex];
+            const frontTex = cardTex?.front || null;
+            const paintedTex = cardTex?.painted || null;
 
-            // Configure textures
-            if (frontTex) {
-                frontTex.colorSpace = THREE.SRGBColorSpace;
-                // frontTex.encoding = THREE.sRGBEncoding;
-            }
-            if (paintedTex) {
-                paintedTex.colorSpace = THREE.SRGBColorSpace;
-            }
             if (backTextureRaw) {
                 backTextureRaw.colorSpace = THREE.SRGBColorSpace;
             }
@@ -336,25 +530,17 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 overlayTextureRaw.colorSpace = THREE.SRGBColorSpace;
             }
 
-            // Map tech stack logos to the correct version (painted or regular)
-            const techStack = projectData.techStack.map(path => {
-                if (!canHover) return path; // Keep regular
-                const name = path.split('/').pop().replace('.webp', '');
-                if (name === 'csslogo') return '/textures/gallery/css3logo_painted.webp';
-                return `/textures/gallery/${name}_painted.webp`;
-            });
-
             return {
                 ...projectData,
                 index: i,
                 frontTexture: frontTex,
-                paintedTexture: (paintedTex !== frontTex && canHover) ? paintedTex : null,
+                paintedTexture: (paintedTex && canHover) ? paintedTex : null,
                 backTexture: backTextureRaw,
                 buttonTexture: overlayTextureRaw,
-                techStack: techStack
+                techStack: cardTex?.techBadges || []
             };
         });
-    }, [projectTextures, backTextureRaw, overlayTextureRaw]);
+    }, [generatedCardTextures, backTextureRaw, overlayTextureRaw, activeProjects, canHover]);
 
     // Function to scroll to a specific project index
     const scrollToIndex = (index, onComplete) => {
@@ -750,7 +936,7 @@ const FlyingBird = ({ texture }) => {
 };
 
 // Sub-component for individual project cards
-const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, currentScroll, materials, curve, isSelected, scrollToIndex, onClick, isMobile, isTransitioning, paintProgress, roomOrigin }, ref) => {
+const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, total = PROJECT_COUNT, currentScroll, materials, curve, isSelected, scrollToIndex, onClick, isMobile, isTransitioning, paintProgress, roomOrigin }, ref) => {
     const cardRef = useRef();
     const paperRef = useRef(); // Ref for the moving part (Paper)
     const materialRef = useRef();
@@ -1115,7 +1301,7 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
         // Skip position updates ONLY during flip animation, NOT during scroll
         if (isAnimating || isSelected) return;
 
-        const totalWidth = PROJECT_COUNT * GAP; // GAP is available in scope because we are in the file where GAP is defined
+        const totalWidth = total * GAP; // GAP is available in scope because we are in the file where GAP is defined
         let rawX = (index * GAP) - currentScroll.current;
         const halfWidth = totalWidth / 2;
         let displayX = ((rawX + halfWidth) % totalWidth + totalWidth) % totalWidth - halfWidth;
@@ -1319,14 +1505,13 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
 
                     {/* Kontener na loga układane poziomo */}
                     <group position={[0, -0.05, 0.01]}>
-                        {project.techStack && project.techStack.map((logoPath, idx) => {
-                            // Rozstawienie kwadracików (4 sztuki wyśrodkowane)
+                        {project.techStack && project.techStack.map((badgeTexture, idx) => {
                             const spacing = 0.30;
                             const startX = -((project.techStack.length - 1) * spacing) / 2;
                             const xPos = startX + (idx * spacing);
 
                             return (
-                                <TechStackLogo key={idx} path={logoPath} position={[xPos, 0, 0]} />
+                                <TechStackLogo key={idx} texture={badgeTexture} position={[xPos, 0, 0]} />
                             );
                         })}
                     </group>
@@ -1411,13 +1596,12 @@ const RightSideHouses = ({ texture, baseWidth, baseHeight, cropAmount }) => {
     );
 };
 
-// Sub-component for individual tech stack logos
-const TechStackLogo = ({ path, position }) => {
-    const texture = useTexture(path);
-
+// Sub-component for individual tech stack badge tiles (uses synchronous CanvasTexture)
+const TechStackLogo = ({ texture, position }) => {
+    if (!texture) return null;
     return (
         <mesh position={position}>
-            <planeGeometry args={[0.17, 0.17]} />
+            <planeGeometry args={[0.23, 0.23]} />
             <meshBasicMaterial color="#ffffff"
                 map={texture}
                 transparent={true}

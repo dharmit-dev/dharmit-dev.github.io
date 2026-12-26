@@ -118,11 +118,15 @@ const Preloader = ({ onComplete, ready }) => {
   const [realProgress, setRealProgress] = useState(0);
   const [active, setActive] = useState(true);
 
+  // Track whether hard safety timeout fired so we never hang at 90%
+  const [forceReady, setForceReady] = useState(false);
+
   useEffect(() => {
     let t = 0;
     const origOnStart = THREE.DefaultLoadingManager.onStart;
     const origOnProgress = THREE.DefaultLoadingManager.onProgress;
     const origOnLoad = THREE.DefaultLoadingManager.onLoad;
+    const origOnError = THREE.DefaultLoadingManager.onError;
 
     THREE.DefaultLoadingManager.onStart = (url, loaded, total) => {
       setActive(true);
@@ -132,27 +136,38 @@ const Preloader = ({ onComplete, ready }) => {
     THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => {
       cancelAnimationFrame(t);
       t = requestAnimationFrame(() => {
-        setRealProgress((loaded / total) * 100);
+        if (total > 0) setRealProgress((loaded / total) * 100);
       });
       origOnProgress?.(url, loaded, total);
+    };
+
+    THREE.DefaultLoadingManager.onError = (url) => {
+      // Never let a missing/failed asset stall the preloader
+      console.warn('Preloader skipped failed asset:', url);
+      origOnError?.(url);
     };
 
     THREE.DefaultLoadingManager.onLoad = () => {
       cancelAnimationFrame(t);
       setRealProgress(100);
       setActive(false);
-      
-      const loadEnd = performance.now();
-      const loadDuration = ((loadEnd - loadStartTime.current) / 1000).toFixed(2);
-      // console.info(`📦 Assets Loaded: ${loadDuration}s`);
-      
       origOnLoad?.();
     };
 
+    // Hard safety timeout (4.5s max): lets entrance mount cleanly, guarantees loader never freezes at 90%
+    const safetyTimer = setTimeout(() => {
+      setRealProgress(100);
+      setActive(false);
+      setForceReady(true);
+    }, 4500);
+
     return () => {
+      clearTimeout(safetyTimer);
+      cancelAnimationFrame(t);
       THREE.DefaultLoadingManager.onStart = origOnStart;
       THREE.DefaultLoadingManager.onProgress = origOnProgress;
       THREE.DefaultLoadingManager.onLoad = origOnLoad;
+      THREE.DefaultLoadingManager.onError = origOnError;
     };
   }, []);
 
@@ -178,9 +193,9 @@ const Preloader = ({ onComplete, ready }) => {
   const [targetProgress, setTargetProgress] = useState(0);
   const displayProgressRef = useRef(0);
   const trackerRef = useRef({ val: 0 });
-  const readyRef = useRef(ready);
+  const readyRef = useRef(ready || forceReady);
 
-  useEffect(() => { readyRef.current = ready; }, [ready]);
+  useEffect(() => { readyRef.current = ready || forceReady; }, [ready, forceReady]);
 
   // ----------------------------------------
   // GENERATE TEAR PATH
@@ -225,19 +240,18 @@ const Preloader = ({ onComplete, ready }) => {
   // SMOOTH LOADING LOGIC
   // ----------------------------------------
   useEffect(() => {
+    const isEffectiveReady = ready || forceReady;
     let newTarget = 0;
-    if (active) {
+    if (isEffectiveReady && (!active || forceReady)) {
+      newTarget = 100;
+    } else if (active) {
       newTarget = (realProgress / 100) * 85;
     } else {
-      if (ready) {
-        newTarget = 100;
-      } else {
-        newTarget = 90;
-      }
+      newTarget = 90;
     }
 
     setTargetProgress(prev => Math.max(prev, newTarget));
-  }, [realProgress, active, ready]);
+  }, [realProgress, active, ready, forceReady]);
 
   // Handle Pencil Sound & Exit checking dynamically
   const checkProgressTriggers = (val) => {
@@ -268,16 +282,16 @@ const Preloader = ({ onComplete, ready }) => {
 
   useEffect(() => {
     const distance = targetProgress - displayProgressRef.current;
-    let duration = 0.5;
+    let duration = 0.25;
 
     if (distance > 60) {
-      duration = 1.5;
-    } else if (distance > 30) {
-      duration = 1.0;
-    } else if (distance > 10) {
       duration = 0.6;
-    } else if (distance > 0) {
+    } else if (distance > 30) {
       duration = 0.4;
+    } else if (distance > 10) {
+      duration = 0.25;
+    } else if (distance > 0) {
+      duration = 0.15;
     }
 
     gsap.to(trackerRef.current, {
@@ -301,10 +315,10 @@ const Preloader = ({ onComplete, ready }) => {
 
         let statusMsg = "Initializing Sketchbook...";
         if (safeProgress < 25) statusMsg = "Sketching Digital Canvas...";
-        else if (safeProgress < 50) statusMsg = "Laying WordPress Foundation...";
+        else if (safeProgress < 50) statusMsg = "Preparing MERN Foundation...";
         else if (safeProgress < 70) statusMsg = "Calibrating Video Renders...";
         else if (safeProgress < 85) statusMsg = "Structuring AdSense Expert System...";
-        else if (safeProgress < 95) statusMsg = "Optimizing SEO & Blogging Data...";
+        else if (safeProgress < 95) statusMsg = "Optimizing Projects & AI Data...";
         else statusMsg = "Opening Sketchbook Portal...";
 
         if (statusLeftRef.current) statusLeftRef.current.innerText = statusMsg;
@@ -322,13 +336,13 @@ const Preloader = ({ onComplete, ready }) => {
   // ----------------------------------------
   const exitStarted = useRef(false);
 
-  // Fallback trigger if ready becomes true AFTER 99.5% reached
+  // Fallback trigger if ready/forceReady becomes true AFTER 99.5% reached
   useEffect(() => {
-    if (displayProgressRef.current >= 99.5 && ready && !exitStarted.current) {
+    if (displayProgressRef.current >= 99.5 && (ready || forceReady) && !exitStarted.current) {
       exitStarted.current = true;
       startExit();
     }
-  }, [ready]);
+  }, [ready, forceReady]);
 
   const startExit = () => {
     exitStarted.current = true;
@@ -355,28 +369,28 @@ const Preloader = ({ onComplete, ready }) => {
     });
 
     // 1. Quick pause before tear
-    tl.to({}, { duration: 0.1 });
+    tl.to({}, { duration: 0.05 });
 
-    // 2. Tear Apart
+    // 2. Tear Apart (snappy paper-tear reveal)
     tl.to(leftHalfRef.current, {
       xPercent: -100,
       rotation: -2,
-      duration: 1.8,
+      duration: 1.0,
       ease: "power3.inOut"
     }, 'tear');
 
     tl.to(rightHalfRef.current, {
       xPercent: 100,
       rotation: 2,
-      duration: 1.8,
+      duration: 1.0,
       ease: "power3.inOut"
     }, 'tear');
 
     // 3. Fade container
     tl.to(containerRef.current, {
       opacity: 0,
-      duration: 0.5
-    }, '-=0.5');
+      duration: 0.3
+    }, '-=0.3');
   };
 
   if (isDone) return null;

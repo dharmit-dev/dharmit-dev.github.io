@@ -1,67 +1,119 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { isTouchDevice } from '../../../utils/deviceDetect';
+
+const MALE_DEVELOPER_TEXTURE = '/textures/corridor/avatar_male/male-developer-transparent.png';
 
 /**
- * Avatar Component - Hand-drawn sketch style character
- * 
- * New sketchy avatar with WOW effects:
- * - Parallax depth effect on scroll
- * - Hand-drawn line style matching entrance
- * - Dodges when camera approaches
- * - Frame-by-frame animation (Boomerang effect: 1-6-1)
+ * Avatar Component - transparent hand-drawn male developer character.
  */
 const Avatar = ({ position = [10, -20, 30] }) => {
     const meshRef = useRef();
+    const glowRef = useRef();
     const groupRef = useRef();
     const [dimensions, setDimensions] = useState({ width: 1.2, height: 2.4 });
     const { camera } = useThree();
+    const isTouch = useMemo(() => isTouchDevice(), []);
 
-    // Dodge state
     const dodgeX = useRef(0);
     const targetDodgeX = useRef(0);
+    const hoverProgress = useRef(0);
+    const targetHoverProgress = useRef(0);
     const worldPosVec = useRef(new THREE.Vector3());
 
-    // --- FRAME-BY-FRAME ANIMATION (PING-PONG) ---
-    const TOTAL_FRAMES = 9;
-    const framePaths = Array.from({ length: TOTAL_FRAMES }, (_, i) => `/textures/corridor/avatar_anim/${i + 1}.webp`);
+    const avatarTexture = useTexture(MALE_DEVELOPER_TEXTURE);
 
-    // Load all texture frames
-    const textures = useTexture(framePaths);
+    const avatarMaterial = useMemo(() => new THREE.ShaderMaterial({
+        uniforms: {
+            uMap: { value: null },
+            uHover: { value: 0 },
+        },
+        vertexShader: `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `,
+        fragmentShader: `
+            uniform sampler2D uMap;
+            uniform float uHover;
+            varying vec2 vUv;
 
-    // Animation control refs
-    // start at index 0 (which refers to 1.webp)
-    const currentFrame = useRef(0);
-    const isReversing = useRef(false);
-    const frameTimer = useRef(0);
+            void main() {
+                vec4 texel = texture2D(uMap, vUv);
+                if (texel.a < 0.04) discard;
 
-    // Apply color space and calculate dimensions once
+                float gray = dot(texel.rgb, vec3(0.299, 0.587, 0.114));
+                vec3 grayscale = vec3(gray);
+                vec3 color = mix(grayscale, texel.rgb, smoothstep(0.0, 1.0, uHover));
+
+                gl_FragColor = vec4(color, texel.a);
+            }
+        `,
+        transparent: true,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+    }), []);
+
+
+
+    const glowMaterial = useMemo(() => new THREE.ShaderMaterial({
+        uniforms: {
+            uMap: { value: null },
+            uHover: { value: 0 },
+        },
+        vertexShader: `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `,
+        fragmentShader: `
+            uniform sampler2D uMap;
+            uniform float uHover;
+            varying vec2 vUv;
+
+            void main() {
+                float alpha = texture2D(uMap, vUv).a;
+                if (alpha < 0.04 || uHover <= 0.001) discard;
+                vec3 glowColor = mix(vec3(0.25, 0.55, 1.0), vec3(0.58, 0.36, 1.0), 0.55);
+                gl_FragColor = vec4(glowColor, alpha * uHover * 0.20);
+            }
+        `,
+        transparent: true,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        depthTest: true,
+        blending: THREE.AdditiveBlending,
+    }), []);
+
+    useEffect(() => () => {
+        avatarMaterial.dispose();
+        glowMaterial.dispose();
+    }, [avatarMaterial, glowMaterial]);
+
     useEffect(() => {
-        textures.forEach(tex => tex.colorSpace = THREE.SRGBColorSpace);
+        avatarTexture.colorSpace = THREE.SRGBColorSpace;
+        avatarMaterial.uniforms.uMap.value = avatarTexture;
+        glowMaterial.uniforms.uMap.value = avatarTexture;
 
-        if (textures[0] && textures[0].image) {
-            const aspectRatio = textures[0].image.width / textures[0].image.height;
-            const baseHeight = 2.3; // Fixed size
+        if (avatarTexture.image) {
+            const aspectRatio = avatarTexture.image.width / avatarTexture.image.height;
+            const baseHeight = 2.3;
             setDimensions({
                 width: baseHeight * aspectRatio,
-                height: baseHeight
+                height: baseHeight,
             });
         }
+    }, [avatarTexture, avatarMaterial, glowMaterial]);
 
-        // Set initial texture to avoid white flash, but don't bind it declaratively 
-        // to prevent React from overwriting our useFrame mutations
-        if (meshRef.current && textures[currentFrame.current]) {
-            meshRef.current.material.map = textures[currentFrame.current];
-            meshRef.current.material.needsUpdate = true;
-        }
-    }, [textures]);
-
-    // Main animation loop
     useFrame((state, delta) => {
-        if (!groupRef.current || !meshRef.current) return;
+        if (!groupRef.current) return;
 
-        // === DODGE LOGIC ===
         groupRef.current.getWorldPosition(worldPosVec.current);
         const distance = camera.position.z - worldPosVec.current.z;
 
@@ -81,60 +133,51 @@ const Avatar = ({ position = [10, -20, 30] }) => {
         }
 
         dodgeX.current = THREE.MathUtils.lerp(dodgeX.current, targetDodgeX.current, 0.08);
+        hoverProgress.current = THREE.MathUtils.damp(hoverProgress.current, targetHoverProgress.current, 5.4, delta);
+
+        const hoverEase = easeInOutCubic(hoverProgress.current);
+        avatarMaterial.uniforms.uHover.value = hoverEase;
+        glowMaterial.uniforms.uHover.value = hoverEase;
 
         groupRef.current.position.x = position[0] + dodgeX.current;
-        groupRef.current.position.y = position[1];
+        groupRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 1.2) * 0.045 * hoverEase;
+        const hoverScale = 1 + hoverEase * 0.03;
+        groupRef.current.scale.set(hoverScale, hoverScale, 1);
 
-        // === FRAME ANIMATION LOGIC (PING-PONG) ===
-        // Using delta for consistent speed regardless of monitor Hz
-        const FPS = 20; // Prędkość machania (klatki na sekundę)
-        const frameDuration = 1 / FPS;
-
-        frameTimer.current += delta;
-
-        if (frameTimer.current >= frameDuration) {
-            frameTimer.current = 0; // Reset timer
-
-            // Jesteśmy na ostatniej (od prawej)? To machamy do lewej
-            if (currentFrame.current >= TOTAL_FRAMES - 1) {
-                isReversing.current = true;
-            }
-            // Jesteśmy na indeksie 0 (czyli 1.webp)? To machamy z powrotem do prawej
-            else if (currentFrame.current <= 0) {
-                isReversing.current = false;
-            }
-
-            // Przejście klatki
-            if (isReversing.current) {
-                currentFrame.current -= 1;
-            } else {
-                currentFrame.current += 1;
-            }
-
-            // Zabezpieczenie przed błędem indeksu (nie schodzimy poniżej 0)
-            const safeIndex = Math.max(0, Math.min(TOTAL_FRAMES - 1, currentFrame.current));
-
-            // Aplikacja tekstury
-            meshRef.current.material.map = textures[safeIndex];
-            meshRef.current.material.needsUpdate = true;
+        if (glowRef.current) {
+            const glowScale = 1 + hoverEase * 0.055;
+            glowRef.current.scale.set(glowScale, glowScale, 1);
         }
     });
 
     return (
-        <group ref={groupRef} position={position}>
-            <mesh ref={meshRef}>
+        <group
+            ref={groupRef}
+            position={position}
+            onPointerEnter={(e) => {
+                if (isTouch) return;
+                e.stopPropagation();
+                targetHoverProgress.current = 1;
+                document.body.style.cursor = 'pointer';
+            }}
+            onPointerLeave={(e) => {
+                if (isTouch) return;
+                e.stopPropagation();
+                targetHoverProgress.current = 0;
+                document.body.style.cursor = 'auto';
+            }}
+        >
+            <mesh ref={glowRef} position={[0, 0, -0.03]} material={glowMaterial}>
                 <planeGeometry args={[dimensions.width, dimensions.height]} />
-                <meshBasicMaterial color="#ffffff"
-                    transparent={true}
-                    side={THREE.DoubleSide}
-                    depthWrite={false}
-                />
+            </mesh>
+            <mesh ref={meshRef} material={avatarMaterial}>
+                <planeGeometry args={[dimensions.width, dimensions.height]} />
             </mesh>
         </group>
     );
 };
 
-// Easing function
 const easeOutQuad = (t) => t * (2 - t);
+const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 export default Avatar;

@@ -86,7 +86,7 @@ export default function Footer() {
           className="footer-bottom-row"
         >
           <div>
-            &copy; {currentYear} Mariya Ansari. All rights reserved.
+            &copy; {currentYear} Dharmit Monani. All rights reserved.
           </div>
           <div>
             Built with React &bull; GSAP &bull; Three.js

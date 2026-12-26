@@ -178,17 +178,90 @@ export default function Skills() {
           ))}
         </div>
 
+        {/* More Technologies - Premium Sketch Chips */}
+        <div
+          style={{
+            marginTop: '40px',
+            padding: '28px 32px',
+            background: 'linear-gradient(135deg, rgba(255,252,240,0.06) 0%, rgba(49,16,89,0.08) 100%)',
+            border: '1.5px solid rgba(139, 92, 246, 0.2)',
+            borderRadius: '16px',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+        >
+          {/* Decorative sketch-style corner marks */}
+          <span style={{ position: 'absolute', top: 10, left: 14, color: 'rgba(139,92,246,0.3)', fontSize: '1.1rem', fontFamily: 'monospace' }}>+</span>
+          <span style={{ position: 'absolute', top: 10, right: 14, color: 'rgba(139,92,246,0.3)', fontSize: '1.1rem', fontFamily: 'monospace' }}>+</span>
+          <span style={{ position: 'absolute', bottom: 10, left: 14, color: 'rgba(139,92,246,0.3)', fontSize: '1.1rem', fontFamily: 'monospace' }}>+</span>
+          <span style={{ position: 'absolute', bottom: 10, right: 14, color: 'rgba(139,92,246,0.3)', fontSize: '1.1rem', fontFamily: 'monospace' }}>+</span>
+
+          <p
+            style={{
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              color: 'var(--accent-secondary)',
+              letterSpacing: '2px',
+              textTransform: 'uppercase',
+              marginBottom: '18px',
+              fontFamily: 'var(--font-heading)',
+            }}
+          >
+            + More Technologies
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '10px',
+              alignItems: 'center',
+            }}
+          >
+            {['Java', 'REST APIs', 'JWT', 'Vite', 'Postman', 'Machine Learning', 'Vercel', 'Render'].map((tech) => (
+              <span
+                key={tech}
+                className="sketch-chip"
+                style={{
+                  fontSize: '0.82rem',
+                  padding: '7px 15px',
+                  color: 'var(--text-primary)',
+                  fontWeight: 500,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  borderRadius: '6px',
+                  border: '1.5px solid rgba(139, 92, 246, 0.25)',
+                  background: 'rgba(139, 92, 246, 0.04)',
+                  letterSpacing: '0.3px',
+                  transition: 'all 0.22s ease',
+                  cursor: 'default',
+                  position: 'relative',
+                }}
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
       </div>
 
       <style>{`
         .skill-group-card:hover .skill-badge {
-          border-color: rgba(139, 92, 246, 0.4);
+          border-color: rgba(139, 92, 246, 0.35);
         }
         .skill-badge:hover {
           border-color: var(--accent-secondary) !important;
-          background-color: rgba(139, 92, 246, 0.15) !important;
+          background-color: rgba(139, 92, 246, 0.12) !important;
           color: var(--accent-secondary) !important;
           transform: translateY(-2px);
+        }
+        .sketch-chip:hover {
+          border-color: rgba(139, 92, 246, 0.7) !important;
+          background: rgba(139, 92, 246, 0.12) !important;
+          color: var(--accent-secondary) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 16px rgba(139, 92, 246, 0.15);
         }
       `}</style>
     </section>

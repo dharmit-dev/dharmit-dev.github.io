@@ -8,7 +8,7 @@ const RUBIK_SCRIBBLE_URL = '/fonts/RubikScribble-Regular.ttf';
 const CABIN_SKETCH_URL = '/fonts/CabinSketch-Regular.ttf';
 
 /**
- * HeroText Component - Custom styled for Mariya Ansari
+ * HeroText Component - Custom styled for Dharmit Monani
  */
 const HeroText = ({ position = [0, 0.3, 0] }) => {
     const groupRef = useRef();
@@ -43,22 +43,23 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
     const floatY = useRef(0);
     const worldPosVec = useRef(new THREE.Vector3());
 
-    // Letter positions for MARIYA split effect
+    // Letter positions for DHARMIT split effect
     const letters = useMemo(() => [
-        { char: 'M', baseX: -1.25, splitDir: -2.0 },
-        { char: 'A', baseX: -0.75, splitDir: -1.2 },
-        { char: 'R', baseX: -0.25, splitDir: -0.4 },
-        { char: 'I', baseX: 0.25, splitDir: 0.4 },
-        { char: 'Y', baseX: 0.75, splitDir: 1.2 },
-        { char: 'A', baseX: 1.25, splitDir: 2.0 },
+        { char: 'D', baseX: -1.55, splitDir: -2.0 },
+        { char: 'H', baseX: -1.05, splitDir: -1.4 },
+        { char: 'A', baseX: -0.55, splitDir: -0.8 },
+        { char: 'R', baseX: -0.05, splitDir: -0.2 },
+        { char: 'M', baseX: 0.45, splitDir: 0.4 },
+        { char: 'I', baseX: 0.95, splitDir: 1.2 },
+        { char: 'T', baseX: 1.45, splitDir: 2.0 },
     ], []);
 
     // Tagline words for split effect
     const taglineWords = useMemo(() => [
-        { text: 'Developer', baseX: -1.4, splitDir: -2.0 },
-        { text: 'Creator', baseX: -0.5, splitDir: -0.7 },
-        { text: 'Video Editor', baseX: 0.5, splitDir: 0.7 },
-        { text: 'Social Expert', baseX: 1.4, splitDir: 2.0 },
+        { text: 'Full Stack', baseX: -1.35, splitDir: -2.0 },
+        { text: 'MERN', baseX: -0.45, splitDir: -0.7 },
+        { text: 'AI & Web', baseX: 0.45, splitDir: 0.7 },
+        { text: 'Problem Solver', baseX: 1.35, splitDir: 2.0 },
     ], []);
 
     // Animation loop
@@ -119,7 +120,7 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
 
     return (
         <group ref={groupRef} position={position} scale={[scale, scale, 1]}>
-            {/* MARIYA Letters */}
+            {/* DHARMIT Letters */}
             {letters.map((letter, i) => (
                 <Text
                     key={`${letter.char}-${i}`}

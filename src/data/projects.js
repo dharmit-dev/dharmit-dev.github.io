@@ -1,114 +1,150 @@
 export const projects = [
   {
-    id: "growthnology",
-    title: "Growthnology",
-    category: "Digital Product / SEO Platform",
-    shortDescription: "A growth marketing and technical SEO platform built to scale online business systems and improve search visibility.",
-    tags: ["React", "WordPress", "Node.js", "Technical SEO"],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+    id: "smart-document-ai",
+    title: "Smart Document AI",
+    category: "RAG Document Q&A Workspace",
+    shortDescription: "Light Mode RAG workspace for PDF/DOCX/TXT/MD Q&A with hybrid BM25 + cosine search, RRF, and Hinglish query rewriting.",
+    tags: ["Python", "FastAPI", "Streamlit", "Gemini API", "ChromaDB"],
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
+    github: "https://github.com/dharmit-dev",
     caseStudy: {
-      overview: "Growthnology is a digital asset built to explore the intersection of technical SEO, user acquisition, and lightweight content management systems. The platform serves as a hub for scaling organic search traffic.",
-      challenge: "Most growth platforms suffer from slow client-side rendering, which hurts indexing speed on Google. The core challenge was blending dynamic React components with highly indexable, static pages while maintaining instant load speeds.",
-      approach: "Built a hybrid frontend architecture using custom optimized templates, integrated deep structured schema markups, and established a performance-first caching strategy on the hosting layer.",
-      solution: "Developed custom lightweight widgets for content generation, optimized CSS layout delivery, and reduced JavaScript payloads to achieve near-perfect scores on Core Web Vitals.",
-      technologies: ["React", "WordPress Rest API", "Tailored CSS", "Google Search Console", "Cloudflare"],
-      outcome: "Successfully deployed as a highly optimized digital product, indexing pages within minutes of publication and achieving solid speed metrics."
+      overview: "Smart Document AI (smart-document-ai) is a Light Mode Retrieval-Augmented Generation (RAG) document Q&A workspace built with Python, FastAPI, Streamlit, ChromaDB, and Google Gemini (gemini-3.5-flash-lite & gemini-embedding-001).",
+      challenge: "Pure vector search often misses exact keyword matches, and conversational follow-ups or Hinglish queries degrade retrieval quality across mixed document formats.",
+      approach: "Engineered a multi-format ingestion pipeline (PDF, DOCX, TXT, MD) paired with hybrid BM25 + cosine vector search merged via Reciprocal Rank Fusion (RRF), plus Hinglish and follow-up query rewriting.",
+      solution: "Delivered a clean Light Mode workspace featuring a built-in Retrieval Debugger to inspect ranked chunks, fusion scores, and rewritten queries in real time.",
+      technologies: ["Python", "FastAPI", "Streamlit", "Gemini (gemini-3.5-flash-lite)", "gemini-embedding-001", "ChromaDB", "BM25", "Reciprocal Rank Fusion"],
+      outcome: "Built an explainable, placement-ready RAG assistant capable of grounded Q&A across diverse documents and conversational Hinglish queries."
     }
   },
   {
-    id: "quranguide",
-    title: "QuranGuide",
-    category: "Web Application / Content Platform",
-    shortDescription: "A clean, accessible digital content platform dedicated to study tools, reading features, and Quranic references.",
-    tags: ["React", "Custom UI", "SEO-focused", "Accessibility"],
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
+    id: "saferoute",
+    title: "SafeRoute",
+    category: "Mobile & Web Live Tracking Platform",
+    shortDescription: "Expo mobile app and web live location tracker with real-time map tracking, destination markers, and battery reporting.",
+    tags: ["React Native", "Expo", "Web", "Live Maps", "Location Tracking"],
+    image: "https://images.unsplash.com/photo-1524661135-423995f2220b?auto=format&fit=crop&w=800&q=80",
+    github: "https://github.com/dharmit-dev",
     caseStudy: {
-      overview: "QuranGuide is an educational utility designed to make learning and reading religious texts highly accessible, fast, and distraction-free on any device.",
-      challenge: "Text-heavy websites often present a chaotic reading experience on mobile devices, with poor typography contrast and sluggish scrolling when rendering large sets of text.",
-      approach: "Focused on an elegant, high-contrast, reader-first UI design system. Implemented responsive text controls, offline capability using service workers, and semantic markup for screen readers.",
-      solution: "Created custom font sizing utilities, dynamic theme switching (light/dark/sepia mode), and optimized list-rendering to display thousands of lines of text smoothly.",
-      technologies: ["React", "CSS custom variables", "LocalStorage", "Semantic HTML", "Service Workers"],
-      outcome: "Delivered a lightweight content platform with WCAG 2.2 AA compliant contrast ratios and clean navigation."
+      overview: "SafeRoute (SafeRoute-Full-Project) pairs an Expo React Native mobile app with a web live location tracker for real-time safety and journey monitoring.",
+      challenge: "Keeping live coordinates, destination state, and device health visible across mobile and web requires reliable updates without unnecessary UI clutter.",
+      approach: "Built a synchronized mobile-to-web tracking workflow featuring live map markers, destination pinning, and periodic device battery level reporting.",
+      solution: "Created a cross-platform Expo mobile companion and browser-based tracking dashboard so viewers can monitor active routes and battery status in real time.",
+      technologies: ["Expo", "React Native", "JavaScript", "Web Tracker", "Real-Time Maps", "Geolocation API"],
+      outcome: "Delivered a practical end-to-end safety tracking system demonstrating cross-platform mobile and web coordination."
     }
   },
   {
-    id: "publicportal",
-    title: "PublicPortal",
-    category: "Content Platform / Portal",
-    shortDescription: "A comprehensive public information portal delivering regional services, community news, and utility tools.",
-    tags: ["WordPress", "PHP", "Custom Theme", "Performance"],
-    image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80",
+    id: "docuflow",
+    title: "DocuFlow",
+    category: "Document Conversion & Scanning App",
+    shortDescription: "Document conversion and scanning app with aligned upload file-size limits and long-press image/PDF preview.",
+    tags: ["React Native", "Expo", "PDF", "Mobile UI"],
+    image: "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=800&q=80",
+    github: "https://github.com/dharmit-dev",
     caseStudy: {
-      overview: "PublicPortal serves as a central directory and utility website for local community news, regional announcements, and public document templates.",
-      challenge: "Legacy portal designs are notoriously bloated, difficult to navigate, and slow to load, creating barriers for users with weak internet connections.",
-      approach: "Refactored the theme architecture from the ground up, stripping out heavy page builders and relying on custom Gutenberg blocks and optimized PHP templates.",
-      solution: "Implemented strict asset minification, lazy-loading, database query optimization, and localized CDN delivery to guarantee quick load speeds even on 3G networks.",
-      technologies: ["WordPress", "PHP", "Tailored CSS", "MySQL", "Hostinger CDN"],
-      outcome: "Halved initial page load times and significantly improved the mobile browsing experience for community members."
+      overview: "DocuFlow is a mobile document conversion and scanning application focused on smooth file handling and clear pre-conversion previews.",
+      challenge: "Mismatched client/server upload limits and blind file selection cause failed conversions and frustrating mobile UX.",
+      approach: "Aligned upload file-size validation limits end to end and added tactile long-press preview interactions for both images and PDFs.",
+      solution: "Shipped a reliable document scanning and conversion workflow where users can quickly inspect files before processing and avoid oversized upload errors.",
+      technologies: ["React Native", "Expo", "JavaScript", "PDF Handling", "File Upload Validation"],
+      outcome: "Improved usability and reliability across the document conversion pipeline with clearer feedback and instant previews."
     }
   },
   {
-    id: "mypinsaver",
-    title: "MyPinSaver",
-    category: "Custom Web Tool",
-    shortDescription: "A lightweight web utility designed to save, bookmark, and organize visual content and design inspiration.",
-    tags: ["JavaScript", "CSS Grid", "LocalStorage", "React"],
-    image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80",
+    id: "campus-remote",
+    title: "Campus Remote",
+    category: "Android IR Blaster App",
+    shortDescription: "Android IR blaster AC remote tested on a physical Daikin AC with presets, sleep timer, and haptic feedback.",
+    tags: ["Android", "IR Blaster", "Kotlin", "Mobile"],
+    image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80",
+    github: "https://github.com/dharmit-dev",
     caseStudy: {
-      overview: "MyPinSaver is a personal productivity tool built to collect visual references, style guides, and design bookmarks into clean custom dashboards.",
-      challenge: "Standard bookmarking utilities are either bloated with social elements or lack drag-and-drop structural organization, making reference collection clunky.",
-      approach: "Engineered a minimalist, fast, frontend-only application using local persistence layers and smooth drag-and-drop state updates.",
-      solution: "Built custom layout utilities using CSS Grid, optimized image loading with browser intersection observers, and set up JSON import/export features.",
-      technologies: ["React", "CSS Grid", "HTML5 Drag and Drop API", "LocalStorage"],
-      outcome: "Launched a fully functional bookmark manager that operates entirely client-side without collecting user data."
+      overview: "Campus Remote is an Android IR blaster remote control app designed and tested on a physical Daikin air conditioner.",
+      challenge: "Controlling physical AC hardware reliably requires accurate IR timing/protocol encoding and responsive tactile feedback for everyday use.",
+      approach: "Implemented power and operating mode controls alongside practical one-tap presets (Chill, Comfort, Night), a sleep timer, and haptic button feedback.",
+      solution: "Delivered a focused, hardware-verified Android remote app replacing misplaced physical AC remotes in campus/hostel settings.",
+      technologies: ["Android", "IR Blaster API", "Hardware Testing (Daikin AC)", "Haptic Feedback"],
+      outcome: "Successfully validated on a physical Daikin AC unit with responsive controls, presets, and sleep timer support."
     }
   },
   {
-    id: "dailydeeper",
-    title: "DailyDeeper",
-    category: "Content Platform / Web App",
-    shortDescription: "A personal growth and reflection platform offering daily journaling prompts, goal tracking, and mindful blogging.",
-    tags: ["React", "Design Systems", "Custom Frontend", "JSON API"],
-    image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+    id: "cybersentinel",
+    title: "CyberSentinel",
+    category: "AI-Powered Cybersecurity Platform",
+    shortDescription: "Real-time cybersecurity monitoring and threat detection platform using machine learning.",
+    tags: ["Python", "Flask", "Socket.IO", "Scikit-learn"],
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
     caseStudy: {
-      overview: "DailyDeeper is a digital space designed to help users build habit tracking and daily writing routines through structured, minimal prompt systems.",
-      challenge: "Journaling apps often feel overwhelming due to complex dashboards, causing users to drop the habit after a few days.",
-      approach: "Designed a clean, zen-like UI utilizing a limited palette of soft purples and muted dark tones. Focused on typography-first content presentation.",
-      solution: "Created interactive prompt selectors, a custom rich-text writing interface, and animated milestone badges using GSAP to reward consistent users.",
-      technologies: ["React", "GSAP", "CSS Variables", "JSON state management"],
-      outcome: "Designed and developed an immersive, habit-focused application that elevates the daily reflection workflow."
+      overview: "CyberSentinel monitors network traffic in real time, detects anomalies, logs incidents, and provides live threat visualization.",
+      challenge: "Security data needs fast processing and clear visualization so anomalies can be identified before they become larger incidents.",
+      approach: "Combined Flask, Socket.IO, and machine learning workflows to stream events and classify unusual activity patterns.",
+      solution: "Built live monitoring screens, anomaly detection flows, and incident logging for easier investigation.",
+      technologies: ["Python", "Flask", "Socket.IO", "Scikit-learn", "HTML", "CSS", "JavaScript"],
+      outcome: "Created an AI-assisted cybersecurity dashboard suitable for real-time monitoring and learning threat detection concepts."
     }
   },
   {
-    id: "ns-engineering-works",
-    title: "NS Engineering Works",
-    category: "Custom Business Website",
-    shortDescription: "A custom professional website developed for an engineering manufacturing firm, highlighting industrial machinery and services.",
-    tags: ["HTML5", "CSS3", "JavaScript", "SEO-focused"],
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+    id: "ai-study-planner",
+    title: "AI Study Planner",
+    category: "AI Web Application",
+    shortDescription: "Personalized study schedules generated from syllabus, exam dates, goals, and available study hours.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "Gemini API"],
+    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
     caseStudy: {
-      overview: "NS Engineering Works is a custom-coded business website designed to showcase precision machinery, engineering designs, and manufacturer services to B2B clients.",
-      challenge: "Industrial manufacturing sites are frequently outdated, unresponsive on mobile devices, and lack structural optimization for local search queries.",
-      approach: "Created a modern, clean, mobile-first responsive layout utilizing strict semantic markup, CSS Flexbox/Grid, and customized lead generation forms.",
-      solution: "Implemented direct lazy loading for heavy equipment images, schema markup for local businesses, and fully responsive media queries for plant schematics.",
-      technologies: ["HTML5", "Vanilla CSS", "JavaScript", "Schema.org Markup", "Git"],
-      outcome: "Boosted B2B visibility through structured search optimizations and created an accessible portal for client inquiries."
+      overview: "AI Study Planner uses Google Gemini AI to turn academic inputs into structured study plans.",
+      challenge: "Students need plans that adapt to target scores, weak areas, exam timelines, and realistic daily availability.",
+      approach: "Built a MERN workflow that stores study data, calls Gemini for schedule generation, and presents clear daily plans.",
+      solution: "Created a responsive planner interface with backend APIs and MongoDB persistence.",
+      technologies: ["React", "Node.js", "Express", "MongoDB", "Gemini API"],
+      outcome: "Delivered an AI-powered productivity tool that helps students plan revision with practical time allocation."
     }
   },
   {
-    id: "mariyanology",
-    title: "Mariyanology",
-    category: "Digital Platform / Audience Hub",
-    shortDescription: "A personal digital brand and blog exploring web development, WordPress customization, and organic search growth.",
-    tags: ["WordPress", "SEO", "AdSense", "Canva Design"],
-    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80",
+    id: "food-donation-system",
+    title: "Smart Food Donation & Distribution System",
+    category: "MERN Social Impact Platform",
+    shortDescription: "A web app connecting donors, NGOs, volunteers, and admins to reduce food waste.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80",
     caseStudy: {
-      overview: "Mariyanology is a publishing project and digital brand focused on making web creation, frontend development, and online business platforms accessible to beginners.",
-      challenge: "Creating a high-performance content hub requires balancing ad-networks and analytics scripts without destroying mobile core web vitals.",
-      approach: "Optimized script loading priorities, deferred non-critical resources, and built customized UI elements using Canva for graphic assets and clean modern typography.",
-      solution: "Configured advanced cloud-edge caching, deferred Google AdSense and analytics scripts until user interaction, and optimized image compression ratios.",
-      technologies: ["WordPress Core", "Custom CSS", "Google AdSense", "Cloudflare Optimization", "Canva"],
-      outcome: "Maintained strong performance scores while running analytical tools and serving visual design assets."
+      overview: "A MERN platform built to coordinate food donation and distribution among multiple user roles.",
+      challenge: "Donation workflows require role-based access, reliable tracking, and easy coordination between stakeholders.",
+      approach: "Designed authenticated flows for donors, NGOs, volunteers, and administrators using JWT and REST APIs.",
+      solution: "Built dashboards and backend routes to manage donations, requests, and distribution status.",
+      technologies: ["React", "Node.js", "Express", "MongoDB", "JWT Authentication"],
+      outcome: "Created a practical social-impact application focused on reducing food waste through better coordination."
+    }
+  },
+  {
+    id: "contrack-crm",
+    title: "Contrack CRM",
+    category: "Construction Project & CRM Management",
+    shortDescription: "Construction project and CRM management platform contributed to during Mobile App Developer internship at DZ Infotech.",
+    tags: ["React", "Vite", "Express", "MongoDB", "Tailwind CSS"],
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80",
+    caseStudy: {
+      overview: "Contrack is a construction management and CRM platform worked on during a Mobile App Developer Internship at DZ Infotech (July 2026).",
+      challenge: "Construction teams need organized customer, project, and task workflows that stay usable across mobile and web devices.",
+      approach: "Worked with modern web and mobile workflows across React, Vite, Tailwind CSS, Express, MongoDB, JWT, Render, and Vercel deployment pipelines.",
+      solution: "Implemented responsive screens, API integrations, authentication flows, and deployment-ready features supporting field and office teams.",
+      technologies: ["React", "Vite", "Express", "MongoDB", "Tailwind CSS", "JWT", "Render", "Vercel"],
+      outcome: "Gained real-world internship experience contributing to a production-style construction management platform."
+    }
+  },
+  {
+    id: "portfolio-website",
+    title: "Portfolio Website",
+    category: "Personal Portfolio",
+    shortDescription: "Responsive portfolio website showcasing projects, skills, achievements, and experience.",
+    tags: ["React", "Vite", "Tailwind CSS"],
+    image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80",
+    caseStudy: {
+      overview: "A personal portfolio designed to present Dharmit Monani's projects, skills, education, and experience.",
+      challenge: "The site needs to communicate technical ability clearly while staying responsive and visually memorable.",
+      approach: "Used React and Vite to create a polished frontend experience with structured project content.",
+      solution: "Built reusable content sections, responsive layouts, and project storytelling for recruiters and collaborators.",
+      technologies: ["React", "Vite", "Tailwind CSS"],
+      outcome: "Created a central place to showcase full stack, MERN, and AI-focused work."
     }
   }
 ];

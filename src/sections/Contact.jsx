@@ -114,7 +114,7 @@ export default function Contact() {
                   Write me an email
                 </span>
                 <a
-                  href="mailto:mariya.ansari@example.com"
+                  href="mailto:monanidharmit@gmail.com"
                   style={{
                     fontSize: '1.15rem',
                     color: 'var(--text-primary)',
@@ -124,7 +124,7 @@ export default function Contact() {
                   }}
                   className="contact-item-hover"
                 >
-                  mariya.ansari@example.com
+                  monanidharmit@gmail.com
                 </a>
               </div>
 
@@ -150,12 +150,14 @@ export default function Contact() {
                     LinkedIn
                   </a>
                   <a
-                    href="#instagram"
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noreferrer"
                     style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}
                     className="contact-item-hover"
-                    aria-label="Instagram Profile"
+                    aria-label="Download Resume"
                   >
-                    Instagram
+                    Download Resume
                   </a>
                 </div>
               </div>

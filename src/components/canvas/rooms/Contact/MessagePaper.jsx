@@ -150,15 +150,22 @@ const SmoothButton = ({ texture, onClick, position, size, text, fontPath }) => {
 // Set VITE_WEB3FORMS_KEY in .env (local dev) and in Cloudflare Pages dashboard (production).
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
 
+const CONTACT_EMAIL = 'dharmit9626@gmail.com';
+
+const openMailtoFallback = ({ email, subject, message }) => {
+    if (typeof window === 'undefined') return;
+    const mailSubject = encodeURIComponent(subject || 'Portfolio Inquiry');
+    const mailBody = encodeURIComponent(`From: ${email}\n\n${message}`);
+    window.open(`mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`, '_self');
+};
+
 // Only these domains are allowed to submit the form.
 // Anyone cloning the repo and running on localhost will be silently blocked.
 const ALLOWED_ORIGINS = [
-    'itomdev.com',
-    'www.itomdev.com',
-    'portfolio-itom.pages.dev',
+    'dharmit.me',
+    'www.dharmit.me',
     'localhost',
     '127.0.0.1',
-    'mariya.ansari',
 ];
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -449,6 +456,19 @@ const MessagePaper = ({ position = [0, 0.05, 2], onSend }) => {
                 }
             }
 
+            // If Web3Forms key is not configured, gracefully open a pre-filled mailto: link
+            if (!WEB3FORMS_KEY) {
+                openMailtoFallback({ email, subject, message });
+                setSubmitStatus('mailto');
+                recordSubmission();
+                onSend?.({ message, email, subject });
+                setMessage('');
+                setEmail('');
+                setSubject('');
+                formLoadedAt.current = Date.now();
+                return;
+            }
+
             const response = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: {
@@ -480,8 +500,9 @@ const MessagePaper = ({ position = [0, 0.05, 2], onSend }) => {
                 throw new Error(result.message || 'Failed to send');
             }
         } catch (error) {
-            // console.error('❌ Send failed:', error);
-            setSubmitStatus('error');
+            // Graceful fallback to pre-filled mailto: so no visitor message is ever lost
+            openMailtoFallback({ email, subject, message });
+            setSubmitStatus('mailto');
         } finally {
             setIsSubmitting(false);
         }
@@ -675,8 +696,8 @@ const MessagePaper = ({ position = [0, 0.05, 2], onSend }) => {
                     </Text>
                 )}
 
-                {/* === SUCCESS MESSAGE === */}
-                {submitStatus === 'success' && (
+                {/* === SUCCESS / MAILTO FALLBACK MESSAGE === */}
+                {(submitStatus === 'success' || submitStatus === 'mailto') && (
                     <Text
                         position={[0, 0.02, 0.55]}
                         rotation={[-Math.PI / 2, 0, 0]}
@@ -686,7 +707,7 @@ const MessagePaper = ({ position = [0, 0.05, 2], onSend }) => {
                         anchorX="center"
                         anchorY="middle"
                     >
-                        Message sent! ✓
+                        {submitStatus === 'mailto' ? 'Opening email client... ✓' : 'Message sent! ✓'}
                     </Text>
                 )}
 

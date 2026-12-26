@@ -5,14 +5,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const capabilities = [
-  { title: "Web Development", desc: "Custom full-stack and frontend architectural builds." },
-  { title: "WordPress Systems", desc: "Tailored themes, API integrations, and core setups." },
-  { title: "React Applications", desc: "Interactive client-side interfaces and responsive frameworks." },
-  { title: "Frontend Engineering", desc: "Semantic HTML5, modular CSS, clean vanilla JS logic." },
-  { title: "UI Implementation", desc: "Converting advanced designer mockups into pixel-perfect structures." },
-  { title: "Technical SEO", desc: "Meta tags, clean indexing structure, schema, and page speeds." },
-  { title: "Digital Products", desc: "Monetized tools, bookmark savers, and habit platforms." },
-  { title: "Content Platforms", desc: "Community information portals and publishing systems." }
+  { title: "Full-Stack Web", desc: "React, Next.js, Vite, Node.js, Express.js, MongoDB, Tailwind CSS, REST APIs, and JWT authentication." },
+  { title: "Python & AI Apps", desc: "FastAPI, Streamlit, Gemini API, ChromaDB, hybrid BM25 + vector RAG pipelines, and Scikit-learn." },
+  { title: "Featured Projects", desc: "Smart Document AI, SafeRoute, DocuFlow, Campus Remote, CyberSentinel, AI Study Planner, and Contrack." },
+  { title: "Experience", desc: "Mobile App Developer Intern at DZ Infotech (July 2026, Contrack); previously Oasis Infobyte (OIB-SIP) & Alfido Tech." },
+  { title: "Education", desc: "B.Tech 6th Sem at DEPSTAR, CHARUSAT (full-stack focus); previously Diploma from GTU." },
+  { title: "Languages & Core", desc: "Java (DSA & backend), JavaScript, Python, SQL, C, HTML5, and CSS3." },
+  { title: "Mobile & Systems", desc: "Expo / React Native, Android IR hardware apps, Linux, introductory Cybersecurity/CTF, Git, Postman, Vercel, and Render." },
+  { title: "Motto", desc: "Keep Building. Learn Every Day. Create Impact." }
 ];
 
 export default function About() {
@@ -108,8 +108,8 @@ export default function About() {
                 marginBottom: '24px'
               }}
             >
-              Developer by skill.<br />
-              <span className="text-gradient-purple">Builder by nature.</span>
+              Dharmit Monani<br />
+              <span className="text-gradient-purple">Full Stack Developer.</span>
             </h2>
             <p
               style={{
@@ -120,7 +120,18 @@ export default function About() {
                 fontWeight: 300
               }}
             >
-              I'm Mariya Ansari, a developer and digital creator focused on building useful, visually distinctive web experiences. From WordPress and custom frontend development to digital products and content platforms, I enjoy turning ideas into products people can actually use.
+              Full Stack Developer | MERN Stack Developer | AI & Web Enthusiast
+            </p>
+            <p
+              style={{
+                fontSize: '1.1rem',
+                lineHeight: 1.7,
+                color: 'var(--text-secondary)',
+                marginBottom: '20px',
+                fontWeight: 300
+              }}
+            >
+              Building modern, scalable, and user-friendly web applications with the MERN Stack while exploring AI and Machine Learning.
             </p>
             <p
               style={{
@@ -131,7 +142,7 @@ export default function About() {
                 fontWeight: 300
               }}
             >
-              I bridge the gap between creative visual execution and rigorous code optimization. My process ensures websites don't just look stunning—they load instantly, rank on Google, and convert visitors into active users.
+              Hi, I'm Dharmit Monani (Monani Dharmit Rajeshbhai), a B.Tech 6th semester Computer Engineering student at DEPSTAR, CHARUSAT (previously Diploma from GTU). I focus on full-stack software engineering, RAG-powered AI tools, Java DSA & backend, and Expo/React Native mobile apps. I continuously build practical projects and gain real-world experience through internships.
             </p>
           </div>
 
@@ -151,7 +162,7 @@ export default function About() {
                 paddingBottom: '12px'
               }}
             >
-              Core Capabilities
+              About Snapshot
             </h3>
             
             <div

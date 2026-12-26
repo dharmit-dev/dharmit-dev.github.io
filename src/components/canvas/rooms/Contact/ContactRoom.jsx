@@ -398,18 +398,8 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 position={isMobile ? [-1.2, 0.5, -10] : [-3, 0.5, -10]}
                 rotation={[0, 0.2, 0]}
                 texturePath="/textures/contact/beczka.webp"
-                label="TELEGRAM"
-                onClick={() => window.open('https://t.me/blogging_by_group', '_blank')}
-                paintOnBeforeCompile={onBeforeCompile}
-                paintUniforms={uniformsData}
-            />
-            {/* YOUTUBE */}
-            <SocialBarrel
-                position={isMobile ? [-1.5, -0.3, -7] : [-5, -0.3, -8]}
-                rotation={[0, 0.3, 0]}
-                texturePath="/textures/contact/beczka.webp"
-                label="YOUTUBE"
-                onClick={() => window.open('https://www.youtube.com/@Mariyanology', '_blank')}
+                label="GITHUB"
+                onClick={() => window.open('https://github.com/dharmit-dev', '_blank')}
                 paintOnBeforeCompile={onBeforeCompile}
                 paintUniforms={uniformsData}
             />
@@ -418,8 +408,8 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 position={isMobile ? [1.2, 0.5, -10] : [3, 0.5, -10]}
                 rotation={[0, -0.2, 0]}
                 texturePath="/textures/contact/beczka.webp"
-                label="WHATSAPP"
-                onClick={() => window.open('https://chat.whatsapp.com/CDXsiDn02mYHLxNHvX0k8U', '_blank')}
+                label="LINKEDIN"
+                onClick={() => window.open('https://www.linkedin.com/in/dharmitmonani', '_blank')}
                 paintOnBeforeCompile={onBeforeCompile}
                 paintUniforms={uniformsData}
             />
@@ -428,11 +418,22 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 position={isMobile ? [1.5, -0.3, -7] : [5, -0.3, -8]}
                 rotation={[0, -0.3, 0]}
                 texturePath="/textures/contact/beczka.webp"
-                label="INSTAGRAM"
-                onClick={() => window.open('https://www.instagram.com/mariyanology?igsh=ZTRzMmRmN25uaTg=', '_blank')}
+                label="EMAIL"
+                onClick={() => window.open('mailto:monanidharmit@gmail.com', '_blank')}
                 paintOnBeforeCompile={onBeforeCompile}
                 paintUniforms={uniformsData}
             />
+            {/* RESUME */}
+            <SocialBarrel
+                position={isMobile ? [0, 0.1, -9] : [0, 0.1, -10]}
+                rotation={[0, 0, 0]}
+                texturePath="/textures/contact/beczka.webp"
+                label="RESUME"
+                onClick={() => window.open('/resume.pdf', '_blank')}
+                paintOnBeforeCompile={onBeforeCompile}
+                paintUniforms={uniformsData}
+            />
+
             {/* MAIL (Triggers animation) */}
             <SocialBarrel
                 position={isMobile ? [0, -0.7, -6] : [0, -0.7, -7]}

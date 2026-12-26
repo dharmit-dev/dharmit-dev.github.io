@@ -70,7 +70,7 @@ export default function ContactForm() {
         border: '1px solid var(--border-primary)',
         width: '100%',
       }}
-      aria-label="Send a message to Mariya"
+      aria-label="Send a message to Dharmit"
     >
       {/* Success Banner */}
       {status === 'success' && (
@@ -106,7 +106,7 @@ export default function ContactForm() {
             fontWeight: 500
           }}
         >
-          Something went wrong. Please try again or email me directly at contact@mariya.ansari
+          Something went wrong. Please try again or email me directly at monanidharmit@gmail.com
         </div>
       )}
 
@@ -200,7 +200,7 @@ export default function ContactForm() {
           className="form-input"
         >
           <option value="Web Development">Web Development</option>
-          <option value="WordPress Development">WordPress Development</option>
+          <option value="MERN Stack Development">MERN Stack Development</option>
           <option value="React Frontend">React Frontend</option>
           <option value="Digital Platform / Product">Digital Platform / Product</option>
           <option value="SEO Optimization">SEO Optimization</option>

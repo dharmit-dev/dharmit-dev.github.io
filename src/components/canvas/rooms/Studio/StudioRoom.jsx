@@ -2,7 +2,7 @@ import { useRef, useState, useEffect, useMemo, useCallback, memo } from 'react';
 import { useFrame, useThree, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { CONTENT_DATA, PLATFORM_CONFIG, getLatestContent } from './contentData';
+import { CONTENT_DATA, PLATFORM_CONFIG } from './contentData';
 import { useScene } from '../../../../context/SceneContext';
 import { useAchievements } from '../../../../context/AchievementsContext';
 import { TextureLoader } from 'three';
@@ -121,6 +121,8 @@ const StudioRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     useEffect(() => {
         if (isExiting || isTeleporting) {
             hidePopup();
+            setSelectedMonitor(null);
+            setIsAnimating(false);
         }
     }, [isExiting, isTeleporting, hidePopup]);
 
@@ -603,6 +605,8 @@ const StudioRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
 // ===========================================
 const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled, paintOnBeforeCompile, paintUniforms }) => {
     // Position.y is updated directly by parent's useFrame via meshRef
+    const glowRef = useRef();
+    const hoverProgress = useRef(0);
     const paintedBoxRef = useRef();
     const hideDelayRef = useRef();
     // RevealMaterial refs for each face (up to 6)
@@ -750,6 +754,22 @@ const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled
 
     // --- HOVER STATE MANAGEMENT (NO REACT RE-RENDERS!) ---
     const isHoveredRef = useRef(false);
+
+    useFrame((state, delta) => {
+        const target = (!isTouch && (isHoveredRef.current || isSelected)) ? 1 : 0;
+        hoverProgress.current = THREE.MathUtils.damp(hoverProgress.current, target, 6.2, delta);
+        const eased = hoverProgress.current * hoverProgress.current * (3 - 2 * hoverProgress.current);
+
+        if (meshRef.current) {
+            const scale = 1 + eased * 0.045;
+            meshRef.current.scale.set(scale, scale, scale);
+        }
+
+        if (glowRef.current) {
+            glowRef.current.material.opacity = eased * 0.16;
+            glowRef.current.scale.setScalar(1 + eased * 0.08);
+        }
+    });
 
     const updatePaintState = useCallback(() => {
         if (!faceConfig) return;

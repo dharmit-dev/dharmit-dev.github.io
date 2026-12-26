@@ -42,7 +42,6 @@ export const CORRIDOR_TEXTURES = [
     '/textures/corridor/texturadoprogow.webp',
     '/textures/corridor/texturadrewnadonozekbiurka.webp',
     '/textures/corridor/ceiling_texture.webp',
-    '/textures/corridor/avatar_sketch.webp',
     // Double doors (end of corridor)
     '/textures/corridor/doors/frame_sketch.webp',
     '/textures/corridor/doors/doorrleft.webp',
@@ -94,8 +93,6 @@ export const CORRIDOR_TEXTURES = [
 
 // Standard HTML Image assets (preloaded via new Image() in App.jsx)
 export const IMAGE_ASSETS = [
-    '/images/avatar-thinking.webp',
-    '/images/avatar-hero.webp',
     '/images/ink-splash.webp',
     '/images/map.webp',
     '/images/map_about_painted.webp',
@@ -108,6 +105,7 @@ export const IMAGE_ASSETS = [
 
 // Additional textures from App.jsx and avatar animations
 export const UI_TEXTURES = [
+    '/textures/corridor/avatar_male/male-developer-transparent.png',
     '/textures/corridor/avatar_anim/1.webp',
     '/textures/corridor/avatar_anim/2.webp',
     '/textures/corridor/avatar_anim/3.webp',
@@ -136,12 +134,7 @@ export const GALLERY_TEXTURES_BASE = [
 ];
 
 export const GALLERY_TEXTURES_VERSIONED = [
-    // Project cards
-    'monetuneprzod',
-    'timberkittyprzod',
-    'youngmultiprzod',
-    'bioprzod',
-    // Card back
+    // Card back (front cards are now generated dynamically from src/data/projects.js)
     'tylkartki',
     'przyciskdotylukartki',
     // Tech stack logos
@@ -180,7 +173,7 @@ export const CONTACT_TEXTURES = [
 // About Room textures (loaded via useLoader(TextureLoader))
 export const ABOUT_TEXTURES = [
     // Avatar
-    '/textures/about/awatarnachmurce.webp',
+    '/textures/corridor/avatar_male/male-developer-transparent.png',
     // Awards
     '/textures/about/SOTY.webp',
     '/textures/about/SOTY_painted.webp',

@@ -14,6 +14,20 @@ const GlobalOverlay = () => {
     // Check if mobile based on window width
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
+    // Close active overlay (Studio monitor card, About certificate grid, etc.) on Escape before room exit
+    useEffect(() => {
+        if (!overlayContent) return;
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                closeOverlay();
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown, true);
+        return () => window.removeEventListener('keydown', handleKeyDown, true);
+    }, [overlayContent, closeOverlay]);
+
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth < 768);
         window.addEventListener('resize', handleResize);
@@ -380,7 +394,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                 fontSize: '0.7rem',
                                 fontWeight: 700,
                                 letterSpacing: '1px',
-                                color: '#666'
+                                color: '#2a2a2a'
                             }}>
                                 {label}
                             </span>
@@ -388,7 +402,9 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                 fontSize: '1.8rem',
                                 margin: 0,
                                 lineHeight: 1.1,
-                                fontWeight: 800,
+                                fontWeight: 900,
+                                color: '#1a1a1a',
+                                textShadow: '0 1px 0 rgba(255,255,255,0.45)',
                                 fontFamily: "'Rubik Scribble', cursive", // Clean, bold
                             }}>
                                 {content.title}
@@ -468,7 +484,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                             <h4 style={{ margin: '0 0 0.4rem 0', fontSize: '1.2rem', fontWeight: 700, fontFamily: "'Rubik Scribble', cursive" }}>
                                                 {item.label}
                                             </h4>
-                                            <span style={{ fontSize: '1.1rem', color: '#4a4a4a', fontFamily: "'Cabin Sketch', cursive", fontWeight: 700 }}>
+                                            <span style={{ fontSize: '1.1rem', color: '#262626', fontFamily: "'Cabin Sketch', cursive", fontWeight: 700 }}>
                                                 {item.date}
                                             </span>
                                         </div>
@@ -503,7 +519,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                 flexWrap: 'wrap',
                                 gap: '1rem',
                                 fontSize: '0.8rem',
-                                color: '#666',
+                                color: '#2f2f2f',
                                 borderBottom: '1px dashed #ccc',
                                 paddingBottom: '1rem',
                                 ...getStaggerStyle(200)
@@ -517,7 +533,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                 ref={descriptionRef}
                                 style={{
                                 lineHeight: 1.6,
-                                color: '#333',
+                                color: '#1f1f1f',
                                 fontSize: '0.95rem',
                                 margin: 0,
                                 minHeight: '80px', // Prevent layout jump while typing

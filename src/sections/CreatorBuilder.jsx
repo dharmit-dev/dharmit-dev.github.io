@@ -8,7 +8,7 @@ const pillars = [
   {
     num: "01",
     title: "Performance Development",
-    desc: "Writing semantic, responsive, and blazing-fast code. Blending frontend React architectures with optimized custom backend WordPress templates."
+    desc: "Writing semantic, responsive, and blazing-fast code. Blending frontend React architectures with optimized custom backend MERN backend services."
   },
   {
     num: "02",
