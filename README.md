@@ -87,8 +87,7 @@ Automated deployment to GitHub Pages is configured in [`.github/workflows/deploy
 
 ## Credits & License
 
-The base 3D sketchbook portfolio template was originally created by **Mariya Ansari** (`mariyadeveloper`).  
-Customized and maintained by **Dharmit Monani** with personal projects, internships, custom assets, Gallery/Studio fixes, Web3Forms + `mailto:` contact integration, and automated GitHub Pages deployment.
+Base 3D sketchbook portfolio template originally created by [Mariya Ansari (mariyadeveloper)](https://github.com/mariyadeveloper). Customized by Dharmit Monani with personal projects, internships, custom assets, Gallery/Studio bug fixes, Web3Forms integration, and automated GitHub Pages deployment.
 
 ---
 
